@@ -2,6 +2,11 @@
 if(PHP_SAPI!=='cli')exit;
 $q=static fn($sql)=>(int)$p->query(str_replace('~',$pr,$sql))->fetchColumn();
 switch($op){
+case 'draftcheck':
+ $valid=$q("SELECT COUNT(*) FROM ~nodes WHERE status=2 AND ((title='Old' AND DATE(created)='1965-09-10') OR (title='Leap day' AND DATE(created)='2024-02-29'))");
+ $draft=$q("SELECT COUNT(*) FROM ~nodes WHERE status=0 AND title='Video' AND body='' AND intro=''");
+ $empty=$q("SELECT COUNT(*) FROM ~nodes WHERE status=2 AND body='' AND intro=''");
+ echo (int)($valid===2 && $draft===1 && !$empty);break;
 case 'original':
  $h=hash_init('sha256');
  foreach(['users','nodes'] as $table){

@@ -18,6 +18,13 @@ assert.equal(sandbox.validAddress('https://user:pass@example.org'),'');
 assert.equal(sandbox.fileDate('30.11.2020 10:11'),'2020-11-30 10:11:00');
 assert.equal(sandbox.fileDate('2099-12-01'),'');
 assert.equal(sandbox.fileDate('invalid'),'');
+for(const invalid of ['2024-02-30','1900-02-29','31.04.2025','2023-02-29 12:00','30 Feb 1960 01:00:00 GMT','2024-01-01T24:00:00Z','2025-00-15','2024-02-31T12:23:34+02:00'])assert.equal(sandbox.fileDate(invalid),'',invalid);
+for(const [input,expected] of [
+    ['1965-09-10','1965-09-10 00:00:00'],['29.02.1964','1964-02-29 00:00:00'],
+    ['2000-02-29T01:00:00+02:00','2000-02-28 23:00:00'],
+    ['Thu, 01 Jan 1970 00:00:00 +0100','1969-12-31 23:00:00'],
+    ['09/10/1965','1965-09-10 00:00:00'],['9466848000000',''],['1609459200','2021-01-01 00:00:00']
+])assert.equal(sandbox.fileDate(input),expected,input);
 assert.throws(()=>sandbox.parseFeed('<!DOCTYPE rss SYSTEM "x"><rss/>'),/badExternal/);
 const data=csv('Title;Text;Category;Visibility;Date;Direct Link;Author Name\r\n'+
     'Открытый;"Строка 1;\nСтрока ""2""";One|Two;Y;2020-01-02;/post;Alice\r\n'+

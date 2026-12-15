@@ -19,8 +19,16 @@ $archive->close();
 $code=file_get_contents('dist/migrate.php');
 token_get_all($code,TOKEN_PARSE);
 $guide=file_get_contents('dist/readme.html');
+verify(substr_count($guide, '<code>CREATE</code>')===6 && substr_count($guide, '<code>DROP</code>')===6,'Staging permissions');
+// The browser receives a subset of the dictionary. A missing key must fail before release.
+$helpers=file_get_contents('core/helpers.php');
+verify(preg_match('~function browserTexts\(\).*?foreach \(\[(.*?)\] as \$key\)~s',$helpers,$subset)===1,'Browser dictionary');
+preg_match_all("~'([a-zA-Z0-9_]+)'~",$subset[1],$exposed);
+preg_match_all("~(?:\\bL\\.|\\bfmt\\(')([a-zA-Z0-9_]+)~",$code,$uses);
+foreach (array_unique($uses[1]) as $key) verify(in_array($key,$exposed[1],true),'Missing browser message '.$key);
 foreach (['en','de','fr','pl','ru','uk'] as $lang) {
     $map=json_decode(file_get_contents("lang/$lang.json"),true,16,JSON_THROW_ON_ERROR);
+    foreach ($exposed[1] as $key) verify(isset($map[$key]),'Missing translation '.$lang.'.'.$key);
     verify(preg_match('~<section id="'.$lang.'"[^>]*>(.*?)</section>~s',$guide,$m)===1,$lang);
     verify(substr_count($m[1],'<h2>')===5 && strpos($m[1],'.slaed')!==false && strpos($m[1],'.wp2sl')!==false,'Guide '.$lang);
     foreach (['download','check','begin','resume','clear','other'] as $key) verify(strpos($m[1],$map[$key])!==false,"Guide $lang.$key");

@@ -11,7 +11,7 @@ const HOSTED = ['bitrix','modx','typo3','evo','october','instant'];
 class MigrationError extends \RuntimeException {}
 
 function toolVersion(): string {
-    return '2.0.0-beta.4';
+    return '2.0.0';
 }
 
 function sourceId(): string {

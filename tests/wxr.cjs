@@ -33,6 +33,8 @@ const sample=fs.readFileSync(path.join(__dirname,'squarespace.xml'),'utf8');
             return {one,text,partsMatch:text===await pkg(parse(left,right)),reject:malformed.map(f=>{try{f();return false}catch{return true}}),
                 zero:parse(xml.replace('>1</wp:post_id>','>0</wp:post_id>')).posts[1].id,
                 alternatePrefix:parse(xml.replaceAll('wp:','x:').replace('xmlns:wp=','xmlns:x=')).posts.length,
+                historical:parse(xml.replace('2020-05-04','1964-02-29')).posts[0].stamp,
+                invalidDate:parse(xml.replace('2020-05-04','1965-02-29')).posts.length,
                 legacy:parse(xml.replaceAll('1.2','1.1')).posts.length,
                 rss:parseFeed('<rss><channel><item><title>T</title><description>Summary</description></item></channel></rss>').rows.length};
         },sample);
@@ -52,6 +54,8 @@ const sample=fs.readFileSync(path.join(__dirname,'squarespace.xml'),'utf8');
         assert.equal(data.rss,1);assert(data.zero>0);
         assert.equal(data.alternatePrefix,2);
         assert.equal(data.legacy,2);
+        assert.equal(data.historical,'1964-02-29 10:11:12');
+        assert.equal(data.invalidDate,1);
         assert.deepEqual(outgoing,[]);
         console.log('OK. WXR namespaces, split export, author privacy, public records, categories, links, comments, RSS isolation, malformed XML.');
     }finally{await browser.close()}

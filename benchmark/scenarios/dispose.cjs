@@ -5,7 +5,7 @@ process.chdir(path.join(__dirname,'..'));
 const get=file=>JSON.parse(fs.readFileSync(file,'utf8'));
 const names=process.argv.slice(2);
 if(!names.length)throw Error('Provide verified test names');
-const allowed=new Set('tilda tildab wix wixrss ucoz squarespace wxr wordpress joomla5 joomla6 drupal dle bitrix modx typo3 evo october instant'.split(' '));
+const allowed=new Set('covers tilda tildab wix wixrss ucoz squarespace wxr wordpress joomla5 joomla6 drupal dle bitrix modx typo3 evo october instant'.split(' '));
 const check=file=>{
  const absolute=path.resolve(file);
  assert(absolute.startsWith(path.resolve('runtime')+path.sep));

@@ -137,10 +137,29 @@ function validAddress(x,base){
 }
 function fileDate(v){
     if(!v)return null;
-    let d=v.replace(/^(\d\d)\.(\d\d)\.(\d{4})/,'$3-$2-$1');
-    if(/^\d{4}-\d\d-\d\d[ T]\d\d:\d\d(?::\d\d)?$/.test(d))d=d.replace(' ','T')+'Z';
-    const n=/^\d{10}(?:\d{3})?$/.test(d)?Number(d)*(d.length===10?1000:1):Date.parse(d);
-    if(!Number.isFinite(n)||n>Date.now()||n<0)return '';
+    // Validate the calendar before parsing offsets. Date.parse can roll February 30 into March.
+    let d=v.trim().replace(/^(\d\d)\.(\d\d)\.(\d{4})/,'$3-$2-$1');
+    const unix=/^-?(?:\d{10}|\d{13})$/.test(d);
+    let n;
+    if(unix)n=Number(d)*(d.replace(/^-/,'').length===10?1000:1);
+    else{
+        const rss=d.match(/^(?:[A-Za-z]{3},\s*)?(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})(.*)$/);
+        if(rss){
+            const month=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(rss[2].toLowerCase())+1;
+            d=rss[3]+'-'+String(month).padStart(2,'0')+'-'+rss[1].padStart(2,'0')+rss[4];
+        }
+        const us=d.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(.*)$/);
+        if(us)d=us[3]+'-'+us[1].padStart(2,'0')+'-'+us[2].padStart(2,'0')+us[4];
+        const parts=d.match(/^(\d{4})-(\d\d)-(\d\d)(?:[ T](\d{1,2}):(\d\d)(?::(\d\d)(\.\d+)?)?(?:\s*(Z|UT|UTC|GMT|[ECMP][SD]T|[+-]\d\d:?\d\d))?)?$/i);
+        if(!parts)return '';
+        const [,year,month,day,hour='00',minute='00',second='00',fraction='',zone='Z']=parts;
+        if(+year<1000||+month<1||+month>12||+day<1||+day>new Date(Date.UTC(+year,+month,0)).getUTCDate())return '';
+        if(+hour>23||+minute>59||+second>59)return '';
+        const named={UT:'Z',UTC:'Z',GMT:'Z',EST:'-0500',EDT:'-0400',CST:'-0600',CDT:'-0500',MST:'-0700',MDT:'-0600',PST:'-0800',PDT:'-0700'};
+        const offset=(named[zone.toUpperCase()]||zone.toUpperCase()).replace(/^([+-]\d\d)(\d\d)$/,'$1:$2');
+        n=Date.parse(year+'-'+month+'-'+day+'T'+hour.padStart(2,'0')+':'+minute+':'+second+fraction+offset);
+    }
+    if(!Number.isFinite(n)||n>Date.now()||n<Date.UTC(1000,0,1))return '';
     return new Date(n).toISOString().slice(0,19).replace('T',' ');
 }
 async function convertFile(input){

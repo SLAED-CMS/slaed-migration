@@ -97,7 +97,11 @@ async function main(){
  if(stats.photo){assert.equal(stats.pictures,10000);assert.equal(stats.imageSkip,0);}
  assert.equal(db.node_assets,stats.covers||0);
  let urlMap;
- if(['joomla6','wordpress','wxr'].includes(alias)){
+ if(alias==='covers'){
+  assert.equal(db.bodyImages,5000);assert.equal(db.node_assets,5000);
+  assert.equal(db.published,10000);assert.equal(stats.held||0,0);
+ }
+ if(['joomla6','wordpress','wxr','covers'].includes(alias)){
   const form=new FormData();
   for(const [k,v] of Object.entries({op:'report',token,wm_lang:'en',job:state.key}))form.set(k,v);
   const csv=await fetch(url,{headers,method:'POST',body:form,signal:AbortSignal.timeout(60000)});

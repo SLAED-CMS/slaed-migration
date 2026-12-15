@@ -445,6 +445,7 @@ function reportData(){
     const s=state.stats||{};
     const totals=[[L.moved,s.moved],[L.omitted,s.omitted],[L.errors,s.errors],[L.warningCount,s.warnings||0],[L.duration,duration(state.seconds)]];
     const breakdown=[[L.excluded,s.excluded||0],[L.profileSkip,s.profileSkip],[L.imageSkip,s.imageSkip],[L.photo,s.pictures],[L.cat,s.cat||0],[L.tag,s.tag||0]];
+    if(s.held)totals.splice(1,0,[L.heldCount,s.held]);
     const origin=(state.label||'CMS')+(state.version?' '+state.version:'')+(state.php?' · PHP '+state.php:'');
     const system=[[L.from,origin],[L.to,technical.version+' · PHP '+technical.php],['Migration Tool','v'+technical.tool]];
     return {totals,breakdown,system};
@@ -456,7 +457,7 @@ function rows(id,list){
         const dt=document.createElement('dt'),dd=document.createElement('dd');
         dt.textContent=label;dd.textContent=value??L.unknown;
         if(value>0&&label===L.errors)dd.className='error';
-        if(value>0&&[L.omitted,L.warningCount].includes(label))dd.className='warn';
+        if(value>0&&[L.omitted,L.warningCount,L.heldCount].includes(label))dd.className='warn';
         area.append(dt,dd);
     }
 }
@@ -645,12 +646,13 @@ function summary(p){
         rows('versions',system);
     }else spaceInfo();
     const notes=[...(state.warnings||[])];
+    if(stats.held)notes.unshift(fmt('heldNotice',stats.held));
     if(stats.excluded)notes.unshift(fmt('skipped',stats.excluded));
     if(stats.warnings>state.warnings?.length)notes.push(fmt('first',state.warnings.length,stats.warnings));
     if(state.flags?.rename)notes.unshift(L.taken);
     for(const note of notes){const li=document.createElement('li');li.textContent=note;el('alerts').append(li)}
     show('warnings',notes.length>0);
-    el('warnings').open=!done&&!!state.flags?.skipUser;
+    el('warnings').open=done?!!stats.held:!!state.flags?.skipUser;
     el('warningTitle').textContent=L.changes;
     if(done)el('warningTitle').textContent=L.notes;
     for(const id of ['restore','accounts','consent'])show(id,p==='ready');

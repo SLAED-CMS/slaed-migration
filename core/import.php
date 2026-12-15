@@ -388,6 +388,11 @@ function transferRow(string $phase, int $id, array $data, int $local): array {
         $author = mapping('user', $data['author']);
         $date = safeDate($data['stamp']);
         $show = (int)($data['approved'] == 1);
+        if ($show && !empty($job['stats']['held']) && mapping('hold', $data['post'])) {
+            $show = 0;
+            $job['stats']['comment']--;
+            $job['stats']['pending'] = ($job['stats']['pending'] ?? 0)+1;
+        }
         $mod = sql("SELECT t.name FROM {$pre}nodes n JOIN {$pre}node_types t ON t.id=n.tid WHERE n.id=?", [$post['dest']])->fetchColumn();
         $cid = addRecord('comment', ['cid'=>$post['dest'],'modul'=>$mod,'uid'=>$author['dest'] ?? 0,'name'=>$author['target'] ?? getLabel($data['guest'],25),
             'time'=>$date,'status'=>$show,'shown'=>$show ? $date : null,'body'=>getSourceText($data['body'])]);
@@ -420,6 +425,7 @@ function transferRow(string $phase, int $id, array $data, int $local): array {
     if ($intro === '' && str_contains($body, "\n\n")) [$intro,$body] = explode("\n\n",$body,2);
     elseif ($intro === '' && strlen($body)<65536) [$intro,$body] = [$body,''];
     elseif ($intro !== '' && ($body === $intro || str_starts_with($body, $intro."\n\n"))) $body = ltrim(substr($body,strlen($intro)));
+    $pic = [];
     if ($data['cover']) {
         $pic = stagedImage('', $mod, $data['cover']);
         if ($pic && $news) {
@@ -427,6 +433,14 @@ function transferRow(string $phase, int $id, array $data, int $local): array {
         } elseif ($pic && !str_contains($body.$intro,$pic['src'])) {
             $body = trim(getAttachment($pic['src'],$title).$body);
         }
+    }
+    // An unsupported embed may be the entire article. Preserve its ID and
+    // relationships for manual editing, but never publish an empty conversion.
+    // A generated parent link alone is not source content.
+    if (!$pic && !preg_match('/[^\\s\\p{Z}\\p{Cf}]/u', $intro.$body)) {
+        sql("INSERT INTO ".STAGE." (kind,wid,dest,payload) VALUES ('hold',?,?,'{}')", [$id,$local]);
+        $job['stats']['held'] = ($job['stats']['held'] ?? 0)+1;
+        warnJob('heldItem', $id, $local);
     }
     if (!$news && $data['parent']) {
         $parent = mapping('post',$data['parent']);
@@ -482,7 +496,11 @@ function applyPage(array &$job): void {
 # Only this job's drafts become public, and only after the last batch is complete
 function publishJob(array &$job): void {
     $expected = ($job['stats']['post'] ?? 0)+($job['stats']['page'] ?? 0);
-    $sql = 'UPDATE '.PREFIX_DB.'_nodes n INNER JOIN '.STAGE." s ON s.dest=n.id AND s.kind='post' SET n.status=2 WHERE n.status=0";
+    $held = $job['stats']['held'] ?? 0;
+    $expected -= $held;
+    $sql = 'UPDATE '.PREFIX_DB.'_nodes n INNER JOIN '.STAGE." s ON s.dest=n.id AND s.kind='post'";
+    if ($held) $sql .= ' LEFT JOIN '.STAGE." h ON h.kind='hold' AND h.wid=s.wid";
+    $sql .= " SET n.status=2 WHERE n.status=0".($held ? ' AND h.wid IS NULL' : '');
     checkImport(sql($sql)->rowCount() === $expected, tr('drafts'));
     $job['phase'] = 'finalize';
 }
@@ -512,7 +530,7 @@ function finalizeJob(array &$job): void {
 
 # Export public URL pairs only, without account data or source markup
 function downloadMap(): void {
-    global $conf;
+    global $conf, $job;
     header('Content-Type: text/csv; charset=UTF-8');
     header('Content-Disposition: attachment; filename="slaed-urls.csv"');
     $out = fopen('php://output', 'wb');
@@ -521,8 +539,10 @@ function downloadMap(): void {
     $base = rtrim($conf['homeurl'],'/');
     foreach (['cat','tag','post'] as $kind) {
         $last = 0;
+        $visible = $kind === 'post' && !empty($job['stats']['held'])
+            ? " AND NOT EXISTS (SELECT 1 FROM ".STAGE." h WHERE h.kind='hold' AND h.wid=s.wid)" : '';
         do {
-            $stmt = sql('SELECT wid,dest,target,payload FROM '.STAGE.' WHERE kind=? AND wid>? ORDER BY wid LIMIT 10', [$kind,$last]);
+            $stmt = sql('SELECT wid,dest,target,payload FROM '.STAGE.' s WHERE kind=? AND wid>?'.$visible.' ORDER BY wid LIMIT 10', [$kind,$last]);
             $n = 0;
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
                 $last = (int)$row['wid'];

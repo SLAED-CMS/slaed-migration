@@ -54,10 +54,11 @@ for(const [id,[label,src,post,page,user,cat,tag=0,comment=0,pending=0,replies]] 
 if(missing.length){console.log('Verified:',rows.map(x=>x.id).join(', '),'Waiting:',missing.join(', '));process.exitCode=2}
 else{
  const totals={};for(const k of ['post','page','user','cat','tag','comment','pending','replies','media','bytes','requests','warnings','empty'])totals[k]=rows.reduce((n,r)=>n+r[k],0);
- const summary={version:'2.0.0-beta.4',fileLimits:28,browserChecks:10,faultChecks:6,recoveryChecks:5,release:hash('../../dist/slaed-migration.zip'),build,totals,rows};
+ const version=fs.readFileSync('../../dist/migrate.php','utf8').match(/SLAED Migration Tool v([0-9A-Za-z.-]+) /)[1];
+ const summary={version,fileLimits:28,browserChecks:10,faultChecks:6,recoveryChecks:5,release:hash('../../dist/slaed-migration.zip'),build,totals,rows};
  fs.writeFileSync('summary.json',JSON.stringify(summary,null,2)+'\n');
  const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2}),link=(n,f)=>'['+n+']('+f+')';
- const report=['# Migration results','',
+ const report=['# Migration results for '+version,'',
  '| Source and export report | Posts | Pages | Profiles | Comments | JPEGs | Import (min) | Peak PHP (MiB) | P95 (ms) | Max (ms) |',
  '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|',
  ...rows.map(r=>'| '+[link(r.label,r.source),fmt(r.post),fmt(r.page),fmt(r.user),fmt(r.comment),fmt(r.media),link(fmt(r.importSeconds/60),r.target),fmt(r.peakMiB),fmt(r.p95ms),fmt(r.maxMs)].join(' | ')+' |'),'',

@@ -34,10 +34,6 @@ function readWxr(s,batch){
         const raw=field(a,key+'_gmt');
         const date=raw&&!raw.startsWith('0000-')?raw:(fallback||field(a,key));
         if(!date||date.startsWith('0000-'))return null;
-        if(/^\d{4}-\d\d-\d\d/.test(date)&&Number(date.slice(0,4))<1970){
-            const parsed=Date.parse(date.replace(' ','T').replace(/^(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)$/,'$1Z'));
-            return Number.isFinite(parsed)?new Date(parsed).toISOString().slice(0,19).replace('T',' '):'';
-        }
         return fileDate(date);
     }
     for(const node of parts){
