@@ -61,12 +61,16 @@ jobs:
           php build.php
           php tests/release.php
           (cd dist && sha256sum --check slaed-migration.zip.sha256)
+          manifest="docs/releases/$version.sha256"
+          if [[ -f "$manifest" || "$version" != *-* ]]; then (cd dist && sha256sum --check "../$manifest"); fi
       - name: Publish tested release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           flags=()
+          notes="docs/releases/${GITHUB_REF_NAME#v}.md"
+          if [[ -f "$notes" ]]; then flags+=(--notes-file "$notes"); else flags+=(--generate-notes); fi
           if [[ "$GITHUB_REF_NAME" == *-* ]]; then flags+=(--prerelease); fi
           gh release create "$GITHUB_REF_NAME" --verify-tag "${flags[@]}" \
-            --title "SLAED Migration Tool $GITHUB_REF_NAME" --generate-notes \
+            --title "SLAED Migration Tool $GITHUB_REF_NAME" \
             dist/slaed-migration.zip dist/slaed-migration.zip.sha256

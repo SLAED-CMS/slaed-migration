@@ -37,6 +37,7 @@ Keep the legacy WordPress table and receipt names for duplicate protection. Pres
 
 - Describe the source CMS version, schema, visibility rules and test coverage. Use synthetic data for examples.
 - Check the generated script as well as the source files. For an adapter change, [test an isolated migration](benchmark/README.md), verify the target independently and include restart and rollback checks.
-- Before a release, update the version in `core/package.php`, the download links and [CHANGELOG.md](CHANGELOG.md). Use a matching tag such as `v2.0.0-beta.4`.
+- For a stable release, save English notes in `docs/releases/<version>.md` and the approved file checksums in `docs/releases/<version>.sha256`. From `dist/`, run `sha256sum migrate.php readme.html` to produce the two lines. The release job compares both files against this manifest before publishing.
+- Before a release, update the version in `core/package.php`, the download links and [CHANGELOG.md](CHANGELOG.md). Use a matching tag such as `v2.0.0`.
 
 [GitHub Actions](.github/workflows/release.yml) runs checks on pull requests and pushes to `main`. A matching version tag triggers publication of the ZIP and its SHA-256 checksum. Tags containing a hyphen produce prereleases.
