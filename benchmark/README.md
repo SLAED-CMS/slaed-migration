@@ -1,32 +1,34 @@
-# Нагрузочные испытания мигратора SLAED
+# Load testing SLAED Migration Tool
 
-[Результаты по 17 сценариям](reports/RESULTS.md) · [Числа и SHA-256](reports/summary.json) · [Состав медиатеки](reports/media.json) · [Изменения и условия замера](reports/NOTES.md)
+[17 scenarios](reports/RESULTS.md) · [Counts and SHA-256](reports/summary.json) · [Media set](reports/media.json) · [Findings and timing](reports/NOTES.md)
 
-Для переезда сайта достаточно [двух файлов в ZIP](https://github.com/SLAED-CMS/slaed-migration/releases). Этот каталог предназначен для разработки и повторения тестов. Не публикуйте его, особенно `runtime`, где во время прогона находятся сеансы администраторов, лицензируемые дистрибутивы и конфигурация стенда.
+Site owners only need the [two-file ZIP](https://github.com/SLAED-CMS/slaed-migration/releases). This directory is for developers. Keep it off public servers. The local `runtime` directory can contain administrator sessions, licensed distributions and database configuration.
 
-## Что проверяем
+## Coverage
 
-Десять серверных адаптеров, включая две ветки Joomla, дают 11 пакетов. Ещё шесть пакетов собирает Chromium. В каждом серверном сценарии используется одна и та же медиатека из 10 000 разных JPEG по 960 × 768 пикселей. Файлы созданы через GD из случайных пикселей, занимают более 5 ГиБ и проверены по SHA-256. Это нагрузка на хранение, передачу и проверку целостности. Реальные фотографии, произвольные кодировки и весь ассортимент форматов таким тестом не охватываются.
+Ten server adapters produce 11 packages, including both Joomla branches. Chromium builds six more from synthetic exports. Each server run uses the same 10,000 distinct 960 × 768 JPEGs. GD generates random pixels totaling over 5 GiB. SHA-256 verifies the files. This exercises storage, transfer and integrity checks. Real photographs, arbitrary encodings and other formats need separate tests.
 
-Каждому источнику соответствует собственная база назначения. Копируются структуры таблиц SLAED 8.0.0 и настройки типов news и content. Тестовые администратор и сеанс создаются отдельно. Данные посетителей и рабочие публикации не копируются. Все HTTP-серверы привязаны к 127.0.0.1. Запущенные одновременно прогоны делят процессор, диск и MariaDB. Для сравнения производительности запускайте их по одному.
+Each source has a separate destination database with SLAED 8.0.0 table structures and settings for `news` and `content`. The harness creates a test administrator and session without copying production articles or visitor records. HTTP servers bind to 127.0.0.1. Run scenarios individually for performance comparisons because concurrent runs share CPU, storage and MariaDB.
 
-| Стенд | Данные и воспроизведение |
-|---|---|
-| WordPress, DLE | [Установки из дистрибутивов, статьи, страницы, комментарии и ответы](generators/wd/README.md) |
-| Joomla 5 и 6, Drupal | [Joomla на MariaDB и Drupal на SQLite](generators/jd/README.md) |
-| 1С-Битрикс, InstantCMS | [Установщики, тестовые инфоблоки и типы материалов](generators/bi/README.md) |
-| MODX Revolution, Evolution CMS | [Деревья страниц, внутренние ссылки и ограничение доступа](generators/me/README.md) |
-| TYPO3, October CMS | [Установленная TYPO3 и штатные миграции RainLab Blog без ядра October](generators/to/README.md) |
-| Tilda, Wix, uCoz, WordPress XML, Squarespace | [Синтетические CSV, RSS и WXR, преобразованные в Chromium](generators/cloud/README.md) |
+| Source | Setup and fixtures |
+| --- | --- |
+| WordPress, DLE | [Installations, posts, pages, comments and replies](generators/wd/README.md) |
+| Joomla 5 and 6, Drupal | [Joomla on MariaDB and Drupal on SQLite](generators/jd/README.md) |
+| 1C-Bitrix, InstantCMS | [Installers, information blocks and content types](generators/bi/README.md) |
+| MODX Revolution, Evolution CMS | [Page trees, internal links and access controls](generators/me/README.md) |
+| TYPO3, October CMS | [Installed TYPO3 and a RainLab Blog schema without the October core](generators/to/README.md) |
+| Tilda, Wix, uCoz, WordPress XML, Squarespace | [Synthetic CSV, RSS and WXR processed in Chromium](generators/cloud/README.md) |
 
-Тестовые материалы загружаются программно в таблицы исходных систем. Облачные аккаунты не используются. Размер доступного экспорта у поставщика может быть намного меньше проверенного. В файловых форматах изображения остаются внешними ссылками. Серверные пакеты проходят через HTTP-интерфейс мастера, большие файлы читает и записывает автоматический клиент. Разные хостинги, лимиты CDN, доставка почты и сохранение многогигабайтных файлов средствами браузера требуют отдельной проверки.
+Generators populate source tables programmatically. File tests use no cloud accounts. Providers can impose smaller export limits. Images in file imports remain external links. An automated client reads and writes large packages via the wizard HTTP interface. Check hosting and CDN limits, mail delivery and multi-gigabyte browser downloads separately.
 
-## Как повторить
+## Reproduce the suite
 
-Используйте отдельный компьютер или виртуальную машину с локальными базами, на которой разрешены тестовые установки. Для параллельного запуска предусмотрите от 250 ГиБ свободного места. Первый стенд использует Windows, PHP 8.4.27 x64 с PDO MySQL, GD, DOM, Zip и OPcache, MariaDB 11.7, Node.js 26, Playwright с Chromium и PowerShell 7 для запуска локальных процессов. Укажите в `SLAED_ROOT` путь к корню тестовой SLAED с `config/db.php`, `config/local.php` и `core`. Для генераторов источников может потребоваться `SLAED_DB_CONFIG`. Установите Playwright в корне проекта либо укажите путь к модулям в `NODE_PATH`.
+Use a dedicated computer or VM with local databases and permission to install each CMS. Allow at least 250 GiB of free space for parallel runs. The reference environment used Windows, PHP 8.4.27 x64 with PDO MySQL, GD, DOM, Zip and OPcache, MariaDB 11.7, Node.js 26, Playwright with Chromium and PowerShell 7 for local process management.
 
-1. Используйте свежую рабочую копию без `benchmark/runtime`. Сохраните прежние отчёты отдельно. Если отчёт `import-имя.json` уже существует, диспетчер пропускает этот импорт. Создайте пустые каталоги `benchmark/reports` и `benchmark/runtime/packages`. Все примеры ниже выполняются из корня проекта.
-2. Соберите мигратор и подготовьте медиа. Для четырёх параллельных процессов вместо первого запуска media.php передайте каждому номер от 1 до 4 и общее число 4, например `php benchmark/generators/media.php 1 4`. Дождитесь окончания всех четырёх перед проверкой.
+Point `SLAED_ROOT` to a test installation with `config/db.php`, `config/local.php` and `core`. Some generators also need `SLAED_DB_CONFIG`. Install Playwright in the project root or set `NODE_PATH`.
+
+1. Start with a fresh checkout without `benchmark/runtime`. Save existing reports elsewhere. The runner skips a case if `import-<name>.json` already exists. Prepare empty `benchmark/reports` and `benchmark/runtime/packages` directories. Run all examples from the project root.
+2. Build the tool and generate media. For four parallel workers, replace the single media generation command with four calls such as `php benchmark/generators/media.php 1 4`, using worker numbers 1 through 4. Wait for all four before validation.
 
 ```sh
 php build.php
@@ -36,8 +38,8 @@ php benchmark/validators/media.php
 node benchmark/generators/cloud/run.cjs
 ```
 
-3. Запустите нужные генераторы из таблицы. Для полного цикла нужны все 11 серверных файлов в `benchmark/runtime/packages`. Не размещайте там незаконченные пакеты. Для короткой проверки достаточно результата Tilda и медиатеки.
-4. Запустите испытания. Для каждой команды нужен свободный порт. Несколько имён через запятую выполняются последовательно. Диспетчер ожидает появления каждого файла до трёх часов. Имена слева и справа от знака равенства задают имя стенда и имя пакета. Для воспроизведения сводной таблицы используйте указанные имена.
+3. Follow the source guides above. A full run needs all 11 completed server packages in `benchmark/runtime/packages`. Keep unfinished packages elsewhere. A short test can use the Tilda output and the media set.
+4. Use a free port per command. Comma-separated cases run sequentially. The runner waits up to three hours for each package. In `tildab=tilda` the left side names the test site and the right side names its package. Keep these names to reproduce the summary.
 
 ```powershell
 pwsh -File benchmark/scenarios/extra.ps1
@@ -49,14 +51,14 @@ node benchmark/validators/build.cjs
 node benchmark/validators/summary.cjs
 ```
 
-5. Смотрите `benchmark/runtime/target-имя/run.log`. При остановке клиента сначала убедитесь, что его тестовый сервер завершён. Повторите команду с тем же портом, пакетом и именем. Будет использована сохранённая копия мигратора и состояние из базы. При возобновлении время восстанавливается по событиям в run.log, включая перерыв. Для чистого замера используйте новый стенд.
-6. После остановки процессов удалите проверенные тестовые базы вместе с созданными для них пакетами и фотографиями командой вида `node benchmark/scenarios/dispose.cjs wix tildab`. Она проверяет отчёт, состав файлов и число публикаций. Если нужны файлы, удалите только базу командой вида `php benchmark/scenarios/site.php wix drop`. Она проверяет формат случайного имени, отличие от настроенной базы и наличие тестового администратора. Удалите базы и временные учётные записи исходных систем по их инструкциям. После остановки всех тестовых процессов можно удалить созданный только для этого прогона каталог `benchmark/runtime`. Отчёты и исходники хранятся отдельно.
+5. Follow `benchmark/runtime/target-<name>/run.log`. If the client stops, verify that its server has exited before repeating the command with the same port, package and case name. The runner reuses the saved script and database progress. Elapsed time includes the interruption recorded in the log. Start with a fresh site for clean timings.
+6. Stop the processes before cleanup. For example, `node benchmark/scenarios/dispose.cjs wix tildab` checks the reports, files and publication counts before deleting the test databases, packages and images. To retain the files, use `php benchmark/scenarios/site.php wix drop`. This checks the random database name, rejects the configured database and verifies the test administrator. Follow the source guides to remove temporary databases and accounts. Only remove the dedicated `benchmark/runtime` directory after all processes exit.
 
-## Критерии прохождения
+## Acceptance checks
 
-- [Сверка назначения](validators/target.php) проверяет публикацию, профили, рубрики, маршруты, родителей, авторство, счётчики комментариев, вложения и набор хешей на диске. [Сводка](validators/summary.cjs) сопоставляет цифры с отдельным планом данных. Для тестов с аварией ожидается одна искусственная ошибка транзакции.
-- Перед подтверждением и перед публикацией видимых материалов текущего импорта быть не должно. Пакет с сервера сверяется с оригиналом побайтно по SHA-256. После очистки не должно остаться части загрузки и временной таблицы.
-- [Chromium](reports/browser.json) проверяет уменьшение порции после HTTP 413, потерю ответа после загрузки и фиксации транзакции, повторную попытку из второй вкладки, подтверждение копии, CSV и TXT, отказ при повторном импорте и отсутствие авторизации. Сетевая ошибка сгенерирована перехватчиком Playwright.
-- [Негативные проверки](reports/faults.json) используют реальную блокировку MariaDB, неверные хеши, конфликтующие фото и строку длиннее 16 МиБ. Для проверки свободного места клиент заявляет размер, превышающий доступное пространство. Диск не заполняется.
-- [Восстановление пароля](reports/recovery.json) использует функции установленного модуля учётных записей и транзакцию с откатом без отправки письма. [Повторяющиеся данные](reports/existing.json) проверяются при переносе двух разных сайтов в одну базу.
-- Лимиты на целевой стороне составляют 128 МиБ и 30 секунд на PHP-запрос. Длительность и память получены внутри PHP. Общий объём процесса, памяти ОС, сервера БД и браузера в эту цифру не входит.
+- The [target validator](validators/target.php) checks publication, profiles, categories, routes, parents, authors, comment counts, attachments and file hashes. The [summary](validators/summary.cjs) compares the results with independent fixture counts. Fault scenarios expect one injected transaction error.
+- No imported material may be visible before confirmation or final publication. SHA-256 must match the original package. Cleanup must remove the partial upload and temporary table.
+- [Chromium checks](reports/browser.json) cover smaller chunks after HTTP 413, lost responses after upload and commit, retries from another tab, backup confirmation, CSV and TXT reports, duplicate rejection and missing authorization. Playwright simulates the network failure.
+- [Failure tests](reports/faults.json) use a real MariaDB lock, bad hashes, conflicting photos and a line over 16 MiB. The disk space test declares a size greater than available capacity without filling the disk.
+- [Password recovery](reports/recovery.json) uses the installed account module in a rolled-back transaction without sending mail. [Existing records](reports/existing.json) are checked by importing two sites into one database.
+- Each destination PHP request has a 128 MiB memory limit and a 30-second time limit. PHP measurements exclude overall process, OS, database server and browser memory.

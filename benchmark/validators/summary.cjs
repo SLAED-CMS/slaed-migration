@@ -16,7 +16,7 @@ const targets={
  joomla6:['Joomla 6.2.2','jd-joomla6-full',50000,0,5000,501,2000],
  drupal:['Drupal 11.3.0','jd-drupal-full',50000,1000,5000,500,2000,100000,10000,50000],
  dle:['DLE 21 Demo','wd-dle',50000,1000,5000,500,2000,100000,5000,50000],
- bitrix:['1С-Битрикс Старт 26.150.0','bi-bitrix',51000,0,5000,500],
+ bitrix:['1C-Bitrix Start 26.150.0','bi-bitrix',51000,0,5000,500],
  modx:['MODX Revolution 3.2.4-pl','me-modx',0,51000,5000,0],
  typo3:['TYPO3 13.4.42','to-typo3',0,51000,5000,0],
  evo:['Evolution CMS 3.5.12¹','me-evo',0,51000,5000,0],
@@ -56,15 +56,15 @@ else{
  const totals={};for(const k of ['post','page','user','cat','tag','comment','pending','replies','media','bytes','requests','warnings','empty'])totals[k]=rows.reduce((n,r)=>n+r[k],0);
  const summary={version:'2.0.0-beta.4',fileLimits:28,browserChecks:10,faultChecks:6,recoveryChecks:5,release:hash('../../dist/slaed-migration.zip'),build,totals,rows};
  fs.writeFileSync('summary.json',JSON.stringify(summary,null,2)+'\n');
- const fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2}),link=(n,f)=>'['+n+']('+f+')';
- const report=['# Результаты контрольной миграции','',
- '| Источник и отчёт | Публикации | Страницы | Профили | Комментарии | JPEG | Импорт, мин | Пик PHP, МиБ | P95, мс | Макс., мс |',
+ const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2}),link=(n,f)=>'['+n+']('+f+')';
+ const report=['# Migration results','',
+ '| Source and export report | Posts | Pages | Profiles | Comments | JPEGs | Import (min) | Peak PHP (MiB) | P95 (ms) | Max (ms) |',
  '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|',
  ...rows.map(r=>'| '+[link(r.label,r.source),fmt(r.post),fmt(r.page),fmt(r.user),fmt(r.comment),fmt(r.media),link(fmt(r.importSeconds/60),r.target),fmt(r.peakMiB),fmt(r.p95ms),fmt(r.maxMs)].join(' | ')+' |'),'',
- '¹ Архив Evolution CMS помечен 3.5.12. Встроенный установщик сообщает 3.5.11.','',
- '² Для October CMS использованы таблицы из миграций RainLab Blog и имитация признаков установки. Лицензионное ядро не запускалось.','',
- 'Названия ведут к проверкам экспорта, время импорта ведёт к отдельным отчётам SLAED. Импорт измерен от начала загрузки до контрольной сверки, включая чтение хешей на диске. P95 и максимум относятся к отдельным HTTP-запросам на стороне PHP. Запуски пересекались, результаты по времени зависят от загрузки компьютера.','',
- 'В сумме проверено '+fmt(totals.post+totals.page)+' материалов, '+fmt(totals.user)+' профилей, '+fmt(totals.comment)+' комментариев и '+fmt(totals.media)+' копий изображений. Каждый серверный сценарий использовал один и тот же набор из 10 000 уникальных JPEG. Повторные и диагностические прогоны в сумму не входят.','',
- '[Что показала нагрузка](NOTES.md) · [Методика и ограничения](../README.md) · [Машиночитаемые результаты](summary.json)',''];
+ '¹ The Evolution CMS archive is labeled 3.5.12. Its installer reports 3.5.11.','',
+ '² The October CMS test used tables based on RainLab Blog migrations and simulated installation markers. It did not run the licensed core.','',
+ 'Select a source to see its export checks or an import time to see the SLAED report. Import times run from upload through independent verification, including file hashing. P95 and maximum values measure individual PHP requests. Concurrent runs shared the same machine.','',
+ 'The runs covered '+fmt(totals.post+totals.page)+' posts and pages, '+fmt(totals.user)+' profiles, '+fmt(totals.comment)+' comments and '+fmt(totals.media)+' image copies. Each server scenario used the same 10,000 unique JPEGs. Totals exclude diagnostic runs and repeats.','',
+ '[Findings](NOTES.md) · [Method and limitations](../README.md) · [Machine-readable results](summary.json)',''];
  fs.writeFileSync('RESULTS.md',report.join('\n'));console.log(totals);
 }

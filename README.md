@@ -1,106 +1,117 @@
-# SLAED Migration Tool 2.0.0-beta.4
+<p align="center">
+  <a href="https://slaed.net">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/images/slaed-outline.svg">
+      <img src="docs/images/slaed-gradient.svg" width="628" alt="SLAED CMS">
+    </picture>
+  </a>
+</p>
 
-[**Скачать SLAED Migration Tool 2.0.0-beta.4**](https://github.com/SLAED-CMS/slaed-migration/releases/download/v2.0.0-beta.4/slaed-migration.zip) · [Все выпуски](https://github.com/SLAED-CMS/slaed-migration/releases) · [Инструкция](templates/guide.html)
+<h3 align="center">SLAED Migration Tool</h3>
 
-Браузерный мастер переноса сайтов с 14 платформ на [SLAED CMS 8](https://github.com/SLAED-CMS/SLAED). В архиве два файла, `migrate.php` и `readme.html`. Для установки откройте инструкцию в браузере. Доступны русский, украинский, английский, немецкий, французский и польский языки.
+<p align="center">
+  <a href="https://www.php.net/"><img src="https://img.shields.io/badge/PHP-8.4%2B-slateblue.svg" alt="PHP Version"></a>
+  <a href="https://mariadb.org/"><img src="https://img.shields.io/badge/MariaDB-10.5.2%2B-1F305F.svg" alt="MariaDB"></a>
+  <a href="https://www.mysql.com/"><img src="https://img.shields.io/badge/MySQL-8.0.16%2B-00758F.svg" alt="MySQL"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License"></a>
+  <img src="https://img.shields.io/badge/Status-Beta-orange.svg" alt="Status">
+</p>
 
-Владелец сайта может выполнить перенос без SSH и командной строки. Выберите готовый архив `slaed-migration.zip` в разделе Releases. GitHub также предлагает исходный код для разработчиков.
+<p align="center">
+  <a href="https://slaed.net">Website</a> ·
+  <a href="INSTALL.md">Documentation</a> ·
+  <a href="https://github.com/SLAED-CMS/slaed-migration/releases/download/v2.0.0-beta.4/slaed-migration.zip">Download</a> ·
+  <a href="https://slaed.net/forum">Forum</a> ·
+  <a href="https://github.com/SLAED-CMS/SLAED/discussions">Discussions</a>
+</p>
 
-**Перед началом** сделайте резервную копию и проверьте перенос на тестовом сайте. Это предварительная версия. [Как защитить данные](SECURITY.md) · [История изменений](CHANGELOG.md) · [Лицензия MIT](LICENSE)
+Move a website from 14 supported platforms to [SLAED CMS 8](https://github.com/SLAED-CMS/SLAED).
+One PHP script guides you through the transfer in your browser. You can review the content and user counts before you import anything.
 
-## Что изменилось в beta.4
+The wizard and the included guide are available in English, German, French, Polish, Russian and Ukrainian.
 
-Ускорены выборки на больших сайтах Joomla, Drupal, 1С-Битрикс, TYPO3, InstantCMS и DLE. Мастер группирует небольшие записи при проверке пакета. Для новых профилей вход закрыт до восстановления пароля через SLAED. Действующие учётные записи сохраняются. Перед переносом проверьте отправку писем на целевом сайте.
+> [!IMPORTANT]
+> Version 2.0.0-beta.4 is a prerelease. Back up your website and try the migration on a staging site first.
+> Each SLAED database accepts one completed import per source site URL.
 
-[Нагрузочные испытания и ограничения](benchmark/README.md) · [Результаты по источникам](benchmark/reports/RESULTS.md). Лаборатория в ZIP не входит.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/choose-dark.png">
+    <img src="docs/images/choose-light.png" width="49%" alt="Choosing a Squarespace XML export in the browser">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/review-dark.png">
+    <img src="docs/images/review-light.png" width="49%" alt="Reviewing the source, destination and item counts before import">
+  </picture>
+</p>
 
-## Как это работает на серверных CMS
+## Quick Start
 
-1. Администратор кладёт скрипт рядом с публичным `index.php` старого сайта и открывает его по HTTPS в том же браузере, в котором вошёл в CMS. При наличии признаков нескольких систем выбор ограничен найденными системами.
-2. Скрипт проверяет полномочия средствами исходной CMS или файлом подтверждения на хостинге. Браузер собирает личный файл `.slaed`. В нём есть почтовые адреса, материалы и изображения. Пакет не зашифрован. Храните его вне публичных каталогов и импортируйте только собственные выгрузки.
-3. Главный администратор кладёт тот же скрипт в `public` установленной SLAED CMS 8 и выбирает файл на компьютере. Мастер загружает его частями, проверяет целостность и показывает состав до изменения рабочих таблиц.
-4. После подтверждения резервной копии импорт идёт порциями. Загрузку и запись можно продолжить. Прерванный экспорт нужно начать заново. По окончании проверьте сайт, скачайте отчёты, очистите временные данные и удалите скрипт с обоих серверов.
+1. [Download slaed-migration.zip](https://github.com/SLAED-CMS/slaed-migration/releases/download/v2.0.0-beta.4/slaed-migration.zip) and extract both files. Open **readme.html** on your computer.
+2. **If you have access to the old server**, upload **migrate.php** next to its public `index.php`. Open the script over HTTPS and follow the steps to download a private `.slaed` file. **If you already have a supported XML, CSV or RSS export**, go straight to step 3.
+3. Sign in as the main administrator of your new SLAED site. Upload the same **migrate.php** to its `public` directory and open it in your browser.
+4. Choose the source and file, check both site addresses and review the counts. Confirm your backup and start the import.
+5. Check the site, save the reports and clear temporary data in the wizard. Remove the script and any verification file from both hosts.
 
-## WordPress XML и Squarespace
+Keep exports outside the web root. They can contain private information and are unencrypted.
 
-Поддерживаются 14 платформ. Для WordPress доступны два пути. Серверный адаптер переносит учётные записи и файлы локальных изображений. Импорт XML позволяет обойтись доступом к штатному экспорту. Для обоих вариантов действует общая проверка повторного импорта по адресу сайта.
+[Migration guide](INSTALL.md) · [Download checksum](https://github.com/SLAED-CMS/slaed-migration/releases/download/v2.0.0-beta.4/slaed-migration.zip.sha256) · [All releases](https://github.com/SLAED-CMS/slaed-migration/releases)
 
-1. В [WordPress](https://wordpress.com/support/export/) выберите «Инструменты → Экспорт». Распакуйте ZIP, если сервис прислал архив. В [Squarespace](https://support.squarespace.com/hc/en-us/articles/206566687-Export-your-site-content) выберите Import & Export → Export → WordPress. Если блогов несколько, в одну выгрузку войдёт только один. Установка WordPress не понадобится.
-2. Откройте `migrate.php` в публичном каталоге SLAED CMS 8 от лица главного администратора. Выберите WordPress.com / WordPress.org или Squarespace. Выделите одновременно все XML одной выгрузки. Убедитесь, что исходный адрес определился правильно.
-3. Проверьте числа, подтвердите возможность публикации, нажмите «Загрузить и проверить». После проверки сверьте состав ещё раз и подтвердите резервную копию. При возобновлении выберите те же файлы с прежними именами и настройками.
+---
 
-Поддерживаются XML UTF-8 семейства WXR 1.0–1.2. За раз до 100 файлов общей величиной до 16 МиБ и до 50 000 элементов item и проверяемых комментариев. Не смешивайте экспорты разных сайтов. Один завершённый импорт на адрес сайта. До начала выберите полный набор частей.
+## Supported Platforms
 
-Переносятся открытые записи и страницы, текст, краткое описание, даты, подписи авторов, рубрики с родителями, метки, одобренные комментарии и ответы. Исходные учётные записи, почтовые адреса из полей авторов, IP комментаторов, пароли и служебные поля исключены. Проверьте сами тексты на наличие частных данных. Черновики, приватные, отложенные и защищённые паролем записи, комментарии на модерации, служебные типы и оформление остаются за пределами импорта. Счётчик пропусков относится к записям, страницам и проверенным комментариям, без вспомогательных вложений.
+| Source | What to use |
+| --- | --- |
+| WordPress | Server export for accounts and local images, or WordPress XML (WXR) |
+| Joomla 5 and 6, Drupal, DataLife Engine | Server export with CMS administrator access |
+| 1C-Bitrix, MODX Revolution, TYPO3, Evolution CMS, October CMS with RainLab Blog, InstantCMS | Server export with a verification file |
+| Squarespace | WordPress-compatible XML |
+| Tilda, Wix, uCoz | Tilda Feeds CSV, Wix CMS CSV, Wix Blog RSS or uCoz RSS |
 
-Фотографии и обложки с подходящими адресами сохраняются как ссылки. Сохраните изображения до закрытия старого сайта и проверьте ссылки после переноса. XML разбирается локально в браузере. В SLAED отправляется сформированный пакет. Оригинальный XML может содержать персональные данные, храните его вне публичных каталогов.
+[Check the tested versions and transfer limits](INSTALL.md#server-exports) before you choose a method. File imports keep external images as links. Save those images before taking the old site offline.
 
-## Базовые адаптеры
+## System Requirements
 
-| Источник | Проверенный вариант | Перенос |
-| --- | --- | --- |
-| WordPress | 7.2, одиночный сайт | Открытые записи и страницы, категории, метки, профили, обычные комментарии и используемые локальные изображения. Также принимаются ранее созданные пакеты `.wp2sl`. |
-| Joomla | 5.4.9, MariaDB | Доступные гостям статьи com_content, категории и метки, активные профили, обложки и изображения из images. Нужен вход Super User в /administrator/. Комментарии из расширений не включены. |
-| Drupal | 11.3.0, профиль Standard, SQLite | Основные версии доступных гостям article и page с полем body, категории и теги, активные пользователи, стандартные комментарии, изображения из публичной папки. Ветка 10 предусмотрена, отдельный прогон не проводился. |
-| DataLife Engine | 21.0, демоверсия, MariaDB | Открытые новости и статические страницы, категории, теги, профили, комментарии, изображения из uploads. Нужен вход на сайт в группе 1. Дополнительные поля не включены. |
+- **Destination** — SLAED CMS 8 with PHP 8.4+, DOM, PDO MySQL and mbstring. Use MySQL 8.0.16+ or MariaDB 10.5.2+ with InnoDB.
+- **Source** — For a server export, use 64-bit PHP 7.4 or newer compatible with the installed CMS.
+- **Site owner** — A modern browser, HTTPS and a hosting file manager are enough. No SSH or command line is required.
 
-На стороне источника нужны 64-разрядный PHP, совместимый с установленной CMS, и синтаксис PHP 7.4 или новее. Для назначения нужны SLAED CMS 8 с типами news и content, PHP 8.4+, DOM, PDO MySQL, mbstring, InnoDB и права на создание временной таблицы. Проверьте запас места на обоих серверах и компьютере. При отсутствии доступа к дисковой записи и временному хранилищу браузера резервный режим ограничен 512 МиБ.
+---
 
-Это разовый перенос. Не переносятся исходные пароли и административные права, оформление, меню, заказы, произвольные расширения и все варианты переводов. Вёрстка упрощается. Правила доступа расширений, нестандартные поля, маршруты без стандартных адресов, закрытые фрагменты внутри текста и внешние хранилища требуют проверки на копии. Сопоставление URL не создаёт перенаправлений на сервере.
+## Testing
 
-## Другие источники
+[17 migration scenarios](benchmark/reports/RESULTS.md) covered 848,000 posts and pages, 50,000 profiles and 310,000 comments. Each of the 11 server runs used the same set of 10,000 JPEG files totaling over 5 GiB.
 
-Для владельца сайта достаточно браузера, HTTPS и файлового менеджера хостинга. Проверьте копию сайта до переноса. На один адрес источника предусмотрен один завершённый импорт в конкретную базу SLAED. Сразу включите все необходимые разделы.
+The file imports used synthetic exports. The October CMS test used the RainLab Blog schema without the licensed core. See the [test setup](benchmark/README.md) and [findings](benchmark/reports/NOTES.md) for details.
 
-### Серверные адаптеры
+## Documentation
 
-В Joomla 5 и 6 войдите в /administrator/ как Super User. Затем откройте migrate.php рядом с публичным index.php. На Joomla 6.2.2 проверены открытые статьи, авторы, рубрики, метки и изображения из images.
+| Guide | Contents |
+| --- | --- |
+| [Migration guide](INSTALL.md) | Access, supported content, file limits and recovery |
+| [Changelog](CHANGELOG.md) | Changes in each release |
+| [Contributing](CONTRIBUTING.md) | Project structure, local builds and tests |
+| [Security policy](SECURITY.md) | Handling private data and reporting vulnerabilities |
 
-Для шести новых источников мастер проверяет право записи в корень сайта. Создайте рядом с migrate.php пустой файл с показанным именем, обновите страницу в том же браузере, укажите нужные разделы и подтвердите возможность публикации. Файл действует 8 часов. Удалите его сразу после экспорта вместе со скриптом на старом сайте. Секрет подтверждения хранится в cookie текущего браузера. Пароль базы берётся из локальной конфигурации. Нужны PDO MySQL, стандартная структура установки и доступ к конфигурации на чтение. Не используйте мастер с изменённой схемой базы без проверки на копии.
+---
 
-| CMS | Из чего состоит перенос | Границы проверки |
-| --- | --- | --- |
-| 1С-Битрикс «Управление сайтом» | Выбранные активные инфоблоки с простыми правами чтения для группы 2, разделы, основные версии элементов, анонсы, тексты, обложки и изображения из upload | Стандартная bitrix/.settings.php, таблицы b_. Не выбирайте каталоги товаров. Расширенные права, свойства, Битрикс24 и заказы исключены. |
-| MODX Revolution | Опубликованные документы web без групп доступа, заголовок, анонс, содержимое, родительские ссылки, изображения из assets | core/config/config.inc.php и core/docs/version.inc.php. Шаблоны, сниппеты, TV и дополнительные контексты исключены. |
-| TYPO3 | Выбранные деревья открытых стандартных страниц основного языка, заголовки, текст, textpic, textmedia, image, файлы из локального публичного хранилища № 1 в fileadmin | config/system/settings.php или typo3conf/system/settings.php, подключение Default, MySQL 8+ или MariaDB с рекурсивными CTE. Макеты, переводы, плагины и нестандартные элементы исключены. |
-| Evolution CMS | Публичные документы без групп доступа, родительские ссылки и изображения из assets | Стандартный core/config/database/connections/default.php с параметрами env. Шаблоны и переменные TV исключены. |
-| October CMS | Опубликованные записи RainLab Blog, рубрики и изображения в тексте из storage/app/media | Стандартный .env, время UTC. Без Tailor, профилей и сторонних плагинов. |
-| InstantCMS | Стандартные news, articles и pages, видимые категории, анонсы, тексты, локальные изображения и обложки content_item | system/config/config.php, поля по умолчанию. Исключаются группы, закрытые и неодобренные материалы. |
+## Support
 
-В пяти новых адаптерах, кроме October CMS, профили с почтой включаются по желанию. Выбор распространяется на все подходящие учётные записи базы, включая пользователей других разделов. Для TYPO3 читаются только fe_users. Перед включением убедитесь, что перенос всех таких профилей допустим. Пользовательские ограничения доступа, скрытые части внутри текста и расширения требуют ручной проверки. Комментарии шести новых источников не переносятся. Родительская страница оформляется ссылкой в тексте. Для адресов по шаблонам и маршрутам расширений возможны пропуски в карте URL.
+- [GitHub Discussions](https://github.com/SLAED-CMS/SLAED/discussions) in English
+- [SLAED Forum](https://slaed.net/forum) in Russian
+- [Report a bug](https://github.com/SLAED-CMS/slaed-migration/issues/new/choose) using synthetic data
 
-### Файлы без установки на исходный сайт
+---
 
-Откройте migrate.php в public целевой SLAED и выберите источник на шаге загрузки. Укажите адрес старого сайта и выберите файл. Проверьте соответствие столбцов, видимость и результат до записи. Для возобновления укажите тот же адрес, файл и настройки.
+## License
 
-- [Tilda Feeds](https://help-ru.tilda.cc/feeds) — список постов в CSV. Проверьте Title, Text и значение Visibility для опубликованных записей.
-- [Wix CMS](https://support.wix.com/en/article/cms-formerly-content-manager-exporting-content-from-your-collection) — CSV из коллекции с открытыми материалами, текстом или HTML. Избегайте вложенного JSON.
-- [Wix Blog](https://support.wix.com/en/article/wix-blog-adding-an-rss-button-to-your-site) — сохранённый RSS, до 20 последних записей. Для uCoz подходит сохранённая открытая лента RSS 2.0. Доступны только материалы, которые есть в файле. Если нет полного текста, используется описание.
+[MIT License](LICENSE)
 
-Файл UTF-8 до 16 МиБ, до 50 000 строк, максимум 256 столбцов и 1,5 млн ячеек. Сборка пакета выполняется в браузере. Переносятся публикации, рубрики и подпись автора при наличии. Внешние изображения остаются ссылками при наличии подходящего URL. Нет загрузки медиа с чужих серверов, переноса дизайна, контактов и магазинов. Проверьте заголовок и текст, иначе строка будет пропущена. Будущие и некорректные даты пропускаются. Если даты нет, используется время импорта. Определение видимости зависит от правильного выбора столбцов. При отсутствии поля видимости используйте только заранее отобранные общедоступные материалы.
+## Author
 
-## Исходный код
+**Eduard Laas** · [slaed.net](https://slaed.net) · [info@slaed.net](mailto:info@slaed.net)
 
-- `core/entry.php` запускает выбранную CMS в глобальной области видимости.
-- `adapters/` читает записи через конкретную CMS и приводит их к общей структуре.
-- `core/package.php` определяет источник и создаёт последовательность записей SLAED-MIGRATION-1. Строки JSON разделены LF. За строкой photo идут ровно size байт. Завершающая запись содержит счётчик и цепочку SHA-256 по строкам. Каждое изображение проверяется по собственному SHA-256. Это проверка целостности, она не удостоверяет отправителя.
-- `core/import.php` отвечает за временную таблицу, транзакции, связи, публикацию и отчёты. Сохранены имена таблицы и квитанций WordPress для защиты от повторного импорта. Не переключайте версии во время незавершённого переноса.
-- `core/content.php` преобразует тексты. В `templates/` находятся мастер и руководство, в `lang/` находятся словари интерфейса.
+---
 
-## Сборка и проверка
-
-Запускайте из корня проекта на машине разработчика с PHP и ZipArchive. Для проверок JavaScript нужен Node.js, для tests/wxr.cjs также Playwright с Chromium.
-
-```sh
-npm ci
-npx playwright install chromium
-php build.php
-php -l dist/migrate.php
-php tests/release.php
-npm test
-php tests/package.php /path/to/your-file.slaed
-```
-
-Последняя команда по желанию проверяет отдельный пакет локально, без импорта. Для владельца сайта командная строка не нужна.
-
-При теге вида `v2.0.0-beta.4` сборка сверяет версию, запускает проверки и публикует ZIP вместе с SHA-256. Инструкции для разработки находятся в [AGENTS.md](AGENTS.md).
+[SLAED CMS](https://slaed.net) © 2005-2026 Eduard Laas. Released under the MIT License.

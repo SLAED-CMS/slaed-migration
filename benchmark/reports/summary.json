@@ -149,7 +149,7 @@
     },
     {
       "id": "bitrix",
-      "label": "1С-Битрикс Старт 26.150.0",
+      "label": "1C-Bitrix Start 26.150.0",
       "source": "bi-bitrix.json",
       "target": "import-bitrix.json",
       "post": 51000,

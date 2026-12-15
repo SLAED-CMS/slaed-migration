@@ -1,22 +1,22 @@
-# Что показала нагрузка
+# Load test findings
 
-15 декабря 2026 года · SLAED CMS 8.0.0 · мигратор 2.0.0-beta.4
+December 15, 2026 · SLAED CMS 8.0.0 · Migration Tool 2.0.0-beta.4
 
-## Что изменилось
+## Changes tested
 
-- Проверка пакета записывает небольшие строки группами до 64 записей с ориентиром 256 КиБ. Крупная строка проверяется отдельно. Лимит одной строки составляет 16 МиБ. Повторно используемые запросы к базе готовятся один раз на HTTP-запрос. На одном и том же пакете Tilda этап проверки занял [99 с до изменений](import-tilda.json) и [39,6 с после](import-tildab.json). Параллельная нагрузка различалась.
-- Для импортированного профиля создаётся случайное уникальное значение, с которым вход закрыт до восстановления пароля. Пароли исходной системы не экспортируются. Проверены [временные коды и новый пароль](recovery.json) без отправки писем. При совпадении почты публикации не передаются владельцу существующей учётной записи. [Контрольная миграция двух сайтов](existing.json) отдельно проверяет сохранность уже опубликованных данных.
-- В [TYPO3](to-typo3-query.json) обход дерева на каждой порции заменён проверкой предков выбранных страниц. В [InstantCMS](bi-query-instant-cursors.txt) изменён порядок чтения типов материалов. В [1С-Битрикс](bi-query-bitrix.txt) уточнён порядок соединения таблиц. В [DLE](wd-dle-query.json) ускорены запросы к комментариям и тегам, размер порций учитывает объём текста и медиа. Для DLE отдельно проверены [права доступа](wd-dle-acl.json).
-- В [Joomla и Drupal](jd-summary.md) сокращено число обращений за связанными объектами. Для Joomla признаки видимости проверяются при чтении последовательной порции статей. Для Drupal используется штатная загрузка групп сущностей. В RSS и CSV превышение пределов сопровождается отдельным сообщением о лимите. [Сверены 28 граничных сценариев](cloud-boundary.json).
+- Package validation batches up to 64 small records with a target size of 256 KiB. Large lines are checked individually with a 16 MiB limit. Repeated SQL statements are prepared once per HTTP request. Validation of the same Tilda package took [99 seconds before](import-tilda.json) and [39.6 seconds after](import-tildab.json) the change. Concurrent load differed.
+- Each imported account gets a unique random value that prevents login until password recovery. Source passwords stay on the original site. We tested [temporary codes and a new password](recovery.json) without sending email. An email match does not assign posts to an existing account. A [two-site import](existing.json) separately checks previously published data.
+- [TYPO3](to-typo3-query.json) checks ancestors of selected pages instead of traversing the entire tree per batch. [InstantCMS](bi-query-instant-cursors.txt) reads content types in a revised order. [1C-Bitrix](bi-query-bitrix.txt) uses a revised join order. [DLE](wd-dle-query.json) uses faster comment and tag queries and adjusts batches for text and media volume. [DLE access rules](wd-dle-acl.json) have separate checks.
+- [Joomla and Drupal](jd-summary.md) use fewer lookups for related objects. Joomla checks visibility while scanning consecutive articles. Drupal loads entities in batches through its native API. RSS and CSV now show specific limit messages. [28 boundary cases](cloud-boundary.json) passed.
 
-## Как читать результаты
+## Interpreting the numbers
 
-Сравнивайте состав результата со входными данными. Время в таблице включает загрузку, перенос и проверку контрольных сумм. Прикладная часть импорта заканчивается раньше. В двух проверках для MODX и Evolution CMS повторно запускалась независимая сверка после исправления сравнения строк с разными правилами сортировки в тестовом SQL. Это время входит в замер. Повторной записи материалов не было.
+Compare output counts with the fixture plan. Timings include upload, import and checksum verification. For MODX and Evolution CMS, independent verification ran again after a collation fix in the test SQL. The elapsed time includes that check. Content was written once.
 
-Тесты шли во время разработки. [Сравнение кода](build.json) подтверждает, что все 17 основных прогонов использовали один и тот же код назначения. При сравнении исключены адаптеры экспорта, окончания строк и устаревший комментарий в JavaScript. Контрольный прогон Tilda на beta.3 не входит в итог. На источниках применялись разные сборки. Первые полные экспорты Joomla и Drupal продолжались с сохранённой позиции после оптимизации. Отдельный полный повтор Joomla 6 с обновлённым адаптером дал те же данные. Нормализация исключает время создания манифеста и зависимую от него контрольную цепочку. [Проверки браузера](browser.json), [поведение при сбоях](faults.json) и конвертация файлов повторены на распространяемой сборке.
+Testing ran during development. A [code comparison](build.json) verified equivalent destination code in all 17 main runs after excluding export adapters, line endings and an obsolete JavaScript comment. The beta.3 Tilda baseline is excluded. Source builds varied. The first full Joomla and Drupal exports resumed from saved cursors after optimization. A complete repeat with the updated Joomla 6 adapter produced identical data after excluding the manifest timestamp and its dependent checksum chain. [Browser checks](browser.json), [fault tests](faults.json) and file conversion ran again on the distributed build.
 
-Показатель errors равен 1 в четырёх основных прогонах с искусственным откатом транзакции. Это Tilda, uCoz, WordPress с серверным адаптером и MODX. До следующей попытки проверялись сохранённая позиция и количество записей. Счётчик исключений относится к данным, не предназначенным для переноса. Теги в SLAED находятся под дополнительной группой. У страниц без исходного автора, в частности в TYPO3, учётная запись не назначается.
+The `errors` count is 1 in the four main runs with an injected transaction rollback — Tilda, uCoz, WordPress server export and MODX. The harness checked saved progress and row counts before retrying. Exclusion counts cover records outside the transfer scope. SLAED places tags under an extra group. Pages without a source author, including TYPO3 pages, remain unassigned.
 
-Публикация черновиков выполняется одной транзакцией. Это позволяет сохранить материалы скрытыми до конца записи, но длительность заключительного запроса зависит от сервера БД. Для большого проекта повторите перенос на копии с реальными лимитами и проверьте свободное место как для пакета, так и для его распакованных изображений, рабочих таблиц и резервной копии. CSV содержит пары адресов для настройки перенаправлений. Серверные правила автоматически не создаются.
+One transaction publishes all imported drafts at the end. The final request depends on database performance. For large sites, rehearse with actual hosting limits and allow space for the package, extracted images, working tables and backup. The CSV lists URL pairs for configuring redirects yourself.
 
-[Сводная таблица](RESULTS.md) · [Инструкции лаборатории](../README.md)
+[Results](RESULTS.md) · [Test instructions](../README.md)

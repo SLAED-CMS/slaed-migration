@@ -1,12 +1,12 @@
-# Нагрузочный тест MODX Revolution и Evolution CMS
+# MODX Revolution and Evolution CMS load tests
 
-Сценарий запускается из корня репозитория в отдельной локальной среде. На рабочий сайт его не загружают. Нужны PHP 8.4 CLI с PDO MySQL, cURL, Zip, SimpleXML и OPcache, MariaDB, Composer и свободные порты 18914 и 18915. В этом прогоне использовались PHP 8.4.27 и отдельные базы на локальном сервере MariaDB. Для каждого сайта нужен запас около 6 ГиБ под пакет и БД. Ещё около 6 ГиБ занимает общая медиатека. При отсутствии жёстких ссылок каждый источник дополнительно копирует медиатеку.
+Run from the repository root in an isolated environment. Keep the harness off production sites. Use PHP 8.4 CLI with PDO MySQL, cURL, Zip, SimpleXML and OPcache, MariaDB, Composer and free ports 18914 and 18915. The reference run used PHP 8.4.27 and separate databases on local MariaDB. Allow about 6 GiB per site for its package and database plus another 6 GiB for shared media. Without hard links, each source also copies the media set.
 
-## Подготовка
+## Setup
 
-Укажите через `SLAED_DB_CONFIG` путь к локальному PHP-файлу, возвращающему массив с ключом `db` и вложенными `host`, `uname`, `pass`. Хост базы должен разрешаться в адрес 127.x.x.x. Учётной записи нужны права создания и удаления отдельных баз и временных пользователей. Сценарий не открывает таблицы действующих сайтов.
+Point `SLAED_DB_CONFIG` to a local PHP file returning an array with `host`, `uname` and `pass` under `db`. The database host must resolve to 127.x.x.x. Allow creation and removal of separate databases and temporary users. The harness leaves existing site tables untouched.
 
-Сначала создайте общую медиатеку командой `php benchmark/generators/media.php` либо используйте уже сгенерированный набор из 10 000 JPEG с файлами manifest-*.json. Положите тестируемую сборку в `dist/migrate.php`. Для нового прогона используйте пустые каталоги источников и новые пути пакетов. Готовые пакеты не перезаписываются.
+Run `php benchmark/generators/media.php` or reuse the 10,000 JPEGs and `manifest-*.json` files. Place the build at `dist/migrate.php`. Start each run with empty source directories and unused package paths. Existing packages are preserved.
 
 ```sh
 php benchmark/generators/me/lab.php modx fetch
@@ -29,16 +29,16 @@ php benchmark/generators/me/lab.php evo privacy
 php benchmark/generators/me/lab.php evo dispose
 ```
 
-Команда `fetch` сверяет SHA-256 исходных архивов. У MODX используется версия 3.2.4-pl. У Evolution CMS архив соответствует тегу 3.5.12, а файл `core/factory/version.php` внутри архива и CLI-установщик сообщают версию 3.5.11. Установка проходит штатными CLI-установщиками. Данные генерируются SQL-запросами в полученных схемах. Процедура не проверяет работу административных интерфейсов исходных CMS.
+The `fetch` command verifies distribution SHA-256 digests. MODX uses 3.2.4-pl. The Evolution CMS archive has tag 3.5.12 while `core/factory/version.php` and the CLI installer report 3.5.11. Native CLI installers create both sites. SQL populates their schemas. Admin interfaces are outside the test scope.
 
-## Что проверяет тест
+## Checks
 
-- В базе каждого источника 1000 корневых разделов и 50 000 дочерних материалов. Оба адаптера передают их как 51 000 страниц. В выборку не попадают шесть контрольных записей, включая будущую публикацию, удалённую и закрытую страницы.
-- В выборку входят 5000 профилей, включая переименованного администратора стенда. Ещё один профиль заблокирован. Генератор не использует настоящих адресов посетителей.
-- Два HTTP-сервера работают на loopback с лимитами 128 МБ и 30 секунд на запрос. Скрипт проверяет отказ до подтверждения владения, затем создаёт временный файл подтверждения и проверяет отказ при неверном токене. После этого запускается экспорт с профилями. На 151-м запросе проверяется идентичность результата при повторе того же курсора.
-- Полученный поток проверяется на целостность цепочки, идентификаторы, родителей, авторство, Юникод, ссылки, пропуски и повторы. SHA-256 каждого JPEG сверяется с его исходным хешем в общей медиатеке. Только после проверки файл переименовывается в `benchmark/runtime/packages/modx.slaed` или `evo.slaed`.
-- Отчёты сохраняются в `benchmark/reports/me-*.json`. Время экспорта включает проверочный повтор, без установки, генерации данных, авторизации и последующей проверки пакета. В показателях задержки учтены только основные запросы экспорта. Замеры зависят от нагрузки на общий диск и сервер БД. В этом прогоне оба экспорта шли параллельно с другими тестами.
-- Дополнительная команда `privacy` после успешного экспорта закрывает страницу № 2 через группу документов, отключает профили и проверяет первые пять пакетов, порядок документов и нулевые идентификаторы авторов. Проверяется отказ при смене настройки профилей с прежним курсором. Временная привязка группы удаляется. Результат пишется в `benchmark/reports/me-*-privacy.json`.
-- Пакеты импортируются отдельным стендом SLAED. Данный сценарий завершает работу после проверки пакетов источников.
+- Each source contains 1,000 root sections and 50,000 children. Both adapters export 51,000 pages. Six controls including scheduled, deleted and restricted pages must be excluded.
+- Each export includes 5,000 synthetic profiles including a renamed test administrator. One additional account is blocked.
+- Both loopback HTTP servers use 128 MiB and 30 seconds per request. The runner checks rejection before ownership verification, creates the proof file, checks rejection of an invalid token and begins exporting profiles and content. Request 151 repeats a cursor and must give identical results.
+- The stream validator checks the chain, IDs, parents, authors, Unicode, links, omissions and duplicates. Each JPEG must match the shared manifest SHA-256. Only verified packages become `benchmark/runtime/packages/modx.slaed` or `evo.slaed`.
+- Reports in `benchmark/reports/me-*.json` include the repeated request in total export time and exclude installation, generation, authentication and subsequent validation. Latency uses primary export requests only. Both exports shared disk and database resources with concurrent tests.
+- After export, `privacy` restricts page 2 through a document group, disables profiles and checks the first five batches, document order and zero author IDs. Changing the profile option while reusing an old cursor must fail. The runner removes the temporary group assignment and writes `benchmark/reports/me-*-privacy.json`.
+- A separate SLAED harness imports the packages.
 
-При сбое проверки после записи пакета можно повторно выполнить команду `verify` вместо `export`. После проверки вызовите `dispose` для каждой созданной базы. Команда удаляет только временную базу, её учётную запись и локальные файлы с настройками подключения и копией мигратора. Пакеты и исходная медиатека сохраняются.
+If validation fails after writing a package, use `verify` in place of `export`. After verification, run `dispose` for each database. This removes its temporary database, account, local connection settings and script copy. Packages and shared media remain available.

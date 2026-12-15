@@ -1,16 +1,20 @@
-# Нагрузочный стенд WordPress 7.2 и DLE 21.0 Demo
+# WordPress 7.2 and DLE 21.0 Demo load tests
 
-Стенд запускает два сайта на 127.0.0.1, порты 18920 и 18921. Мастер миграции получает обычные HTTP-запросы после входа администратора. Установщики создают настоящие схемы обеих CMS. Содержимое тестовое и записывается пакетно через SQL. Для каждого сайта используются 50 000 статей, 1 000 страниц, 5 000 пользователей, 500 рубрик, 2 000 тегов, 100 000 комментариев, 10 000 изображений. У каждого потерянного или повторного файла есть проверяемый исходный номер и хеш. Дополнительно создаются пять недоступных для чтения публикаций и в DLE пять связанных с ними тегов и комментариев.
+Two sites run on 127.0.0.1, ports 18920 and 18921. The wizard receives normal HTTP requests after administrator login. Native installers create the schemas. SQL inserts synthetic records in batches.
 
-## Подготовка
+Each site has 50,000 articles, 1,000 pages, 5,000 users, 500 categories, 2,000 tags, 100,000 comments and 10,000 images. Source numbers and hashes identify missing or duplicate files. Five extra publications are inaccessible. DLE also has five associated tags and comments.
 
-Команды ниже предназначены только для локального стенда в Windows. Для посетителей и владельцев сайтов нужен один `migrate.php`. PHP 8.4 с PDO MySQL, mysqli, GD, OPcache, MariaDB 11.7, Node.js с `fetch` и `getSetCookie`, PowerShell 7. Запускайте команды из корня проекта. Подготовьте чистое дерево WordPress, официальную демоверсию DLE 21 и собранный `dist/migrate.php`. Архив DLE должен содержать `upload/install.php`. Используйте ключ `-AcceptedDemoAgreement` только если лицензия этой демоверсии принята для локального теста.
+## Setup
 
-Путь к конфигурации *локальной* MariaDB задаёт `SLAED_DB_CONFIG`. Нужен локальный пользователь с правом создавать тестовые базы и отдельную учётную запись. Скрипт создаёт две базы с общим случайным именем, роль с правами только на эти базы и временный файл `benchmark/runtime/wd/wd.json`. Сохраните напечатанный идентификатор вида `wd1234567890` для очистки. Веб-корни находятся ниже каталога с реквизитами. Каталог `runtime` нельзя публиковать.
+These commands are for an isolated Windows lab. Site owners only need `migrate.php`. Run from the repository root with PHP 8.4, PDO MySQL, mysqli, GD, OPcache, MariaDB 11.7, Node.js supporting `fetch` and `getSetCookie`, and PowerShell 7.
 
-Если общих изображений и манифестов ещё нет, запустите `php benchmark/generators/media.php` один раз. Подготовка использует жёсткие ссылки на исходные файлы или копирует их при отсутствии поддержки ссылок. Сохраняйте свободное место как минимум для двух полных пакетов и баз данных.
+Prepare a clean WordPress tree, the official DLE 21 demo containing `upload/install.php` and a built `dist/migrate.php`. Use `-AcceptedDemoAgreement` only after accepting the demo license for this local test.
 
-При первой установке DLE 21 Demo отсутствовал каталог `engine/cache/system`. При очистке кэша установщик вызвал `readdir(false)` уже после создания таблиц и записи настроек. Каталог создали вручную, `install.php` переместили за пределы публичного каталога. Затем проверили вход администратора и отказ в доступе для анонимного запроса. Для следующих прогонов `install.cjs` создаёт каталог заранее. Исходный код CMS остаётся без изменений.
+Set `SLAED_DB_CONFIG` to the local MariaDB configuration. The local user needs permission to create databases and a separate account. Setup creates two databases sharing a random prefix, a role limited to those databases and `benchmark/runtime/wd/wd.json`. Save the printed identifier such as `wd1234567890` for cleanup. Web roots sit below the credential directory. Keep `runtime` private.
+
+Run `php benchmark/generators/media.php` once if shared images and manifests are missing. Setup uses hard links or copies files when hard links are unavailable. Allow space for at least two complete packages and databases.
+
+The first DLE 21 Demo install lacked `engine/cache/system`. Cache cleanup called `readdir(false)` after tables and settings had been written. We created the directory, moved `install.php` outside the web root and verified administrator login and anonymous rejection. For subsequent runs `install.cjs` creates the directory in advance without modifying CMS source code.
 
 ```powershell
 $g='benchmark/generators/wd'
@@ -21,8 +25,17 @@ node "$g/export.cjs" wordpress
 node "$g/export.cjs" dle
 ```
 
-Экспорты можно запускать одновременно в разных терминалах. Оба сервера имеют ограничения 128 МиБ памяти и 30 секунд на запрос. Скрипт проверяет запрет анонимного доступа, входит на сайт, получает токен и передаёт серверный курсор до завершения экспорта. `tests/package.php` проверяет цепочку записей и хеш каждого файла. `audit.php` сверяет с исходными данными привязку изображений, авторов, рубрик, тегов, вложенных комментариев, статус модерации, Unicode и отсутствие закрытых записей. `acl.php` проверяет права доступа к категориям и большие тексты во временных таблицах MariaDB. `compare.php` выводит замер одной и той же выборки комментариев до и после изменения SQL при курсоре 50001. Это отдельный замер без загрузки CMS.
+## Checks
 
-Результаты сохраняются в `benchmark/reports/wd-*.json`. По завершении проверок выходные пакеты появляются в `benchmark/runtime/packages`. Для повторной проверки полностью полученного файла до публикации доступна команда `node "$g/export.cjs" dle verify` или аналогичная для `wordpress`. Скрипт не перезаписывает готовый пакет.
+Both exports can run in separate terminals. Each server allows 128 MiB and 30 seconds per request. The client verifies anonymous rejection, signs in, obtains a token and follows server cursors to completion.
 
-После завершения работы выполните `& "$g/clean.ps1" -Lab 'wd1234567890'`, подставив сохранённый идентификатор. Остановятся только серверы этого стенда. Удалятся его временные сайты, тестовые базы и их учётная запись. Пакеты, общие медиафайлы и отчёты сохранятся.
+- `tests/package.php` checks the record chain and every file hash.
+- `audit.php` compares images, authors, categories, tags, nested comments, moderation status and Unicode with the source and checks that restricted records are absent.
+- `acl.php` checks category permissions and large text in temporary MariaDB tables.
+- `compare.php` times the same comment selection at cursor 50001 before and after the SQL change without loading the CMS.
+
+Reports go to `benchmark/reports/wd-*.json`. Verified packages appear in `benchmark/runtime/packages`. To recheck a completed file before publication, use `node "$g/export.cjs" dle verify` or substitute `wordpress`. The client preserves existing packages.
+
+## Cleanup
+
+Run `& "$g/clean.ps1" -Lab 'wd1234567890'` with the saved identifier. This stops only the lab servers and removes their temporary sites, test databases and account. Packages, shared media and reports are retained.

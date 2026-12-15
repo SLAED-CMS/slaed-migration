@@ -1,20 +1,20 @@
-# Проверка экспорта Joomla и Drupal · 15 декабря 2026
+# Joomla and Drupal export verification · December 15, 2026
 
-Все три пакета прошли независимую проверку. В каждом есть 5 000 авторов, 50 000 статей, 2 000 тегов и 10 000 уникальных JPEG общим объёмом 5 441 355 365 байт. У Joomla 501 категория вместе со штатной. В Drupal 500 категорий, 1 000 дополнительных страниц и 100 000 комментариев, из которых 50 000 являются ответами и 10 000 ожидают модерации.
+All three packages passed independent checks. Each contains 5,000 authors, 50,000 articles, 2,000 tags and 10,000 unique JPEGs totaling 5,441,355,365 bytes. Joomla has 501 categories including the default category. Drupal has 500 categories, 1,000 additional pages and 100,000 comments including 50,000 replies and 10,000 pending moderation.
 
-| Источник | Время экспорта, с | HTTP-запросы | p95, мс | Пик PHP, МиБ | Размер пакета, байт |
+| Source | Export (s) | HTTP requests | P95 (ms) | Peak PHP (MiB) | Package bytes |
 |---|---:|---:|---:|---:|---:|
-| [Joomla 5.4.9](jd-joomla5-full.json) | 938,723 | 4 359 | 608 | 6 | 5 471 299 764 |
-| [Joomla 6.2.2](jd-joomla6-full.json) | 895,283 | 4 359 | 577 | 6 | 5 471 299 779 |
-| [Drupal 11.3.0](jd-drupal-full.json) | 1 427,328 | 2 902 | 1 121 | 16 | 5 484 019 939 |
-| [Joomla 6.2.2, полный повтор](jd-joomla6-repeat.json) | 656,377 | 4 359 | 426 | 4 | 5 471 299 779 |
+| [Joomla 5.4.9](jd-joomla5-full.json) | 938.723 | 4,359 | 608 | 6 | 5,471,299,764 |
+| [Joomla 6.2.2](jd-joomla6-full.json) | 895.283 | 4,359 | 577 | 6 | 5,471,299,779 |
+| [Drupal 11.3.0](jd-drupal-full.json) | 1,427.328 | 2,902 | 1,121 | 16 | 5,484,019,939 |
+| [Joomla 6.2.2, full repeat](jd-joomla6-repeat.json) | 656.377 | 4,359 | 426 | 4 | 5,471,299,779 |
 
-Штатные установки CMS работали в изолированных каталогах PHP 8.4.27 с ограничениями 128 МиБ и 30 секунд на запрос. Для Joomla использована MariaDB 11.7, для Drupal использована SQLite. Синтетические данные создавались через SQL. Авторизация проходила штатно, затем Node.js отправлял запросы по протоколу мастера через локальный HTTP. Время включает запись пакета на диск. Импорт в SLAED и перенос между удалёнными серверами в это измерение не входят.
+Standard CMS installations ran in isolated directories under PHP 8.4.27 with 128 MiB and 30 seconds per request. Joomla used MariaDB 11.7 and Drupal used SQLite. SQL generated synthetic data. After native login, Node.js sent wizard requests over local HTTP. Timing includes writing the package to disk and excludes remote transfer and SLAED import.
 
-Во время первых трёх прогонов сборка обновлялась между запросами. В Joomla 5 и 6 смена после 1 409 и 1 336 запросов соответственно. В Drupal смена после 1 553 запросов. Продолжение по курсору проверено без повторного входа. На машине одновременно выполнялись другие проверки, поэтому разница в общем времени не является изолированным измерением эффекта от изменения кода.
+During the first three runs the build changed between requests, after 1,409 requests for Joomla 5, 1,336 for Joomla 6 and 1,553 for Drupal. All resumed from the cursor without a new login. Concurrent tests prevent attributing elapsed time differences solely to the code change.
 
-- [Планы и сравнение SQL Joomla](jd-plan.json) подтверждают одинаковые выборки строк и тегов для шести начальных позиций каждой версии. Использованы проход по первичному ключу и один пакетный запрос тегов.
-- [Сверка Drupal](jd-drupal-windows.json) сопоставляет 17 выборок с предыдущим адаптером. Проверены данные, порядок, позиция курсора и признак продолжения. Пакетное чтение связанных сущностей сохраняет штатные проверки доступа. Память и время ограничивают количество дополнительных порций.
-- Повтор Joomla 6 полностью выполнен на сборке `cc5dcd34`. После отдельной проверки метаданных и цепочки SHA-256 сверены все записи и содержимое файлов. Хеш тела пакета совпал с первым прогоном. Дата создания в манифесте и зависимая от неё итоговая строка исключены из взаимного сравнения.
+- [Joomla query plans](jd-plan.json) show identical rows and tags at six starting positions per version. Queries scan the primary key and fetch tags in one batch.
+- [Drupal comparisons](jd-drupal-windows.json) check 17 windows against the previous adapter, including data, order, cursor position and continuation flag. Batched relationship loading preserves native access checks. Memory and time bound the additional batches.
+- The full Joomla 6 repeat used build `cc5dcd34`. After checking metadata and the SHA-256 chain separately, we compared all records and file contents. The body hash matched the first run. The comparison excluded the manifest creation time and the dependent final line.
 
-[Подготовка стенда и запуск](../generators/jd/README.md)
+[Setup and reproduction](../generators/jd/README.md)

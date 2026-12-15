@@ -1,36 +1,38 @@
-# Нагрузочный тест файлового импорта
+# Browser file import load tests
 
-Стенд запускает в Chromium код преобразования из `templates/wxr.js` и `templates/files.js`. По умолчанию в начале он проверяет, что обе версии файлов включены в `dist/migrate.php`. Для защиты от случайных обращений к внешним ресурсам Playwright подменяет HTML-оболочку формы и блокирует сетевые запросы. Конвертер получает файлы через поле загрузки, читает их, сопоставляет столбцы и создаёт пакет с помощью Web Crypto.
+Chromium runs the converters from `templates/wxr.js` and `templates/files.js`. By default the runner first verifies that both sources are embedded in `dist/migrate.php`. Playwright supplies a local form and blocks network requests. The converter reads files from the upload field, maps columns and uses Web Crypto to build a package.
 
-Это синтетические данные для проверки пределов конвертера. Тест не использует аккаунты сервисов и не измеряет объём доступной у поставщика выгрузки. В частности, искусственно увеличенная лента Wix не означает, что сервис отдаёт столько публикаций. Скачивание медиа, PHP-импорт в SLAED и работа полного пользовательского интерфейса проверяются отдельно.
+Synthetic data exercises converter limits. The suite uses no provider accounts. A large synthetic Wix feed says nothing about how many posts Wix will supply. Media downloads, PHP import into SLAED and the full wizard are tested separately.
 
-## Запуск из корня проекта
+## Run from the project root
 
-Нужны Node.js, модуль `playwright` и установленный для него Chromium. Для первого прогона использованы Node.js 26.14.0 и Playwright 1.65.1. Если зависимости установлены в другом проекте, задайте `NODE_PATH` равным пути к его `node_modules`. Для отдельной локальной установки зависимостей теста можно выполнить `npm install --prefix benchmark/generators/cloud --no-save --package-lock=false playwright@1.65.1`, затем `node benchmark/generators/cloud/node_modules/playwright/cli.js install chromium`.
+Use Node.js, `playwright` and Chromium. The reference run used Node.js 26.14.0 and Playwright 1.65.1. Set `NODE_PATH` to an existing `node_modules` directory or install locally with `npm install --prefix benchmark/generators/cloud --no-save --package-lock=false playwright@1.65.1` followed by `node benchmark/generators/cloud/node_modules/playwright/cli.js install chromium`.
 
 ```sh
 node benchmark/generators/cloud/run.cjs
 ```
 
-Можно передать список режимов через пробел, например `node benchmark/generators/cloud/run.cjs wxr squarespace boundary`. Для проверки исходников до пересборки используйте `node benchmark/generators/cloud/run.cjs --source boundary`. Без параметров выполняются все шесть сценариев и проверка пределов. Запускайте по одному процессу в рабочей копии. При ошибке код выхода ненулевой.
+Choose modes with `node benchmark/generators/cloud/run.cjs wxr squarespace boundary`. To check sources before rebuilding, use `node benchmark/generators/cloud/run.cjs --source boundary`. The default runs all six scenarios and the boundary suite. Run one process per checkout. A nonzero exit indicates failure.
 
-| Режим | Источник | Файлов | Публикаций | Страниц | Комментариев | Рубрик | Меток |
+| Mode | Source | Files | Posts | Pages | Comments | Categories | Tags |
 |---|---|---:|---:|---:|---:|---:|---:|
-| tilda | Tilda CSV | 1 | 50 000 | 0 | 0 | 500 | 0 |
-| wix | Wix CSV | 1 | 50 000 | 0 | 0 | 500 | 0 |
-| wixrss | Wix RSS | 1 | 50 000 | 0 | 0 | 500 | 0 |
-| ucoz | uCoz RSS | 1 | 50 000 | 0 | 0 | 500 | 0 |
-| wxr | WordPress WXR | 100 | 39 000 | 1 000 | 10 000 | 500 | 2 000 |
-| squarespace | Squarespace WXR | 1 | 49 000 | 1 000 | 0 | 500 | 2 000 |
+| tilda | Tilda CSV | 1 | 50,000 | 0 | 0 | 500 | 0 |
+| wix | Wix CSV | 1 | 50,000 | 0 | 0 | 500 | 0 |
+| wixrss | Wix RSS | 1 | 50,000 | 0 | 0 | 500 | 0 |
+| ucoz | uCoz RSS | 1 | 50,000 | 0 | 0 | 500 | 0 |
+| wxr | WordPress WXR | 100 | 39,000 | 1,000 | 10,000 | 500 | 2,000 |
+| squarespace | Squarespace WXR | 1 | 49,000 | 1,000 | 0 | 500 | 2,000 |
 
-## Что проверяется
+## Checks
 
-- Для каждого пакета Node.js читает все строки и независимо сверяет содержимое, идентификаторы, ссылки, даты, категории, метки, родителей страниц и комментариев. В CSV добавлены кавычки, переносы, кириллица и контрольное поле, которое не должно попасть в пакет.
-- Финальная запись сверяется с числом строк и вычисленной заново цепочкой SHA-256. В отчёт также записывается SHA-256 всего пакета.
-- Режим `boundary` содержит 28 проверок. Во всех форматах проверяется приём ровно 16 МиБ, отказ при лишнем байте и при 50 001 элементе. CSV дополнительно проверяется на 256 и 257 столбцах, 1 500 000 и 1 500 050 ячейках с заголовком. Для WXR проверяется приём 100 файлов, отказ при 101 файле, суммарный размер двух XML и подсчёт элементов на двух статьях с 49 998 и 49 999 комментариями. При отказе тест проверяет, что мастер указывает именно на лимит, и записывает ключ показанного сообщения в `why`.
+- Node.js reads every line and independently verifies content, IDs, links, dates, categories, tags and parent relationships for pages and comments. CSV fixtures include quotes, line breaks, Cyrillic and a field that must stay out of the package.
+- The final record must match the line count and recomputed SHA-256 chain. The report includes a whole-package SHA-256.
+- The 28 `boundary` checks cover exactly 16 MiB, one extra byte and 50,001 items for each format. CSV cases use 256 and 257 columns and 1,500,000 and 1,500,050 cells including the header. WXR covers 100 versus 101 files, the combined size of two XML files and two posts with 49,998 or 49,999 comments. Rejection must identify the limit. The report records the message key in `why`.
 
-## Результаты
+## Outputs
 
-Временные входные файлы в `benchmark/runtime/cloud` очищаются после проверки. Готовые пакеты перемещаются в `benchmark/runtime/packages/<режим>.slaed` после сверки. Если там уже есть файл, его хеш должен совпасть. Отличающийся файл сохраняется, а тест завершится с ошибкой. Сравнивайте разные сборки в отдельных рабочих копиях.
+Temporary inputs in `benchmark/runtime/cloud` are cleared after verification. Packages move to `benchmark/runtime/packages/<mode>.slaed`. A pre-existing package must have an identical hash. A mismatch preserves the original and fails the test. Use separate checkouts to compare builds.
 
-Каждый запуск обновляет соответствующие `benchmark/reports/cloud-<режим>.json`. В поле `source` записан SHA-256 соединённых исходников, `build` содержит SHA-256 сборки (при запуске с `--source` это поле равно `null`), `parseMs` и `encodeMs` измеряют разбор и формирование пакета в браузере, `verifyMs` — проверку в Node.js. Это время отдельных этапов без записи файлов и запуска браузера. Выборки памяти через DevTools `Runtime.getHeapUsage` с шагом около 125 мс могут пропускать краткие пики. Показаны максимумы для JS-кучи и для суммы JS-кучи с доступными счётчиками embedder и backing storage. Объём памяти всего процесса Chromium не измеряется.
+Each run updates `benchmark/reports/cloud-<mode>.json`. The `source` field hashes concatenated sources. The `build` field hashes the distributed script and is `null` with `--source`. Browser parsing and encoding use `parseMs` and `encodeMs`. Node verification uses `verifyMs`. Times exclude file writes and browser startup.
+
+DevTools samples `Runtime.getHeapUsage` about every 125 ms and can miss brief peaks. Reports show peak JS heap and peak combined heap, embedder and backing storage where available. They exclude total Chromium process memory.
