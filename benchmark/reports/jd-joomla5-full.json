@@ -1,0 +1,62 @@
+{
+    "site": "joomla5",
+    "mode": "full",
+    "transport": "Authenticated HTTP using session from Playwright",
+    "memoryLimitMiB": 128,
+    "requestLimitSeconds": 30,
+    "bytes": 5471299764,
+    "sha256": "d531bb93b1e3279ad909b1d7bb880aeef046093cb5861ebd4e38311d3bf594d0",
+    "count": 67502,
+    "seconds": 938.723,
+    "requests": 4359,
+    "p95ms": 608,
+    "maxMs": 3208,
+    "peakBytes": 6291456,
+    "maxPhpMs": 2996,
+    "manifest": {
+        "id": 1,
+        "format": "SLAED-MIGRATION-1",
+        "source": "joomla",
+        "version": "5.4.9",
+        "php": "8.4.27",
+        "excluded": 3,
+        "created": "2026-12-15T12:37:07+00:00"
+    },
+    "counts": {
+        "start": 1,
+        "user": 5000,
+        "cat": 501,
+        "tag": 2000,
+        "post": 50000,
+        "photo": 10000
+    },
+    "mediaBytes": 5441355365,
+    "pending": 0,
+    "replies": 0,
+    "uniquePhotos": 10000,
+    "bodySha256": "a3b07a2b109e915587a1369ed4b2345734f11d871d3d9d082eb39058a029b1fc",
+    "builds": [
+        {
+            "build": "f3650e7df8a4e45810b80cac1c293e8d17a942dcb4508710244be3e476cbf4f7",
+            "requests": 1409,
+            "phpSeconds": 546.39,
+            "p50PhpMs": 432,
+            "p95PhpMs": 664,
+            "maxPhpMs": 1978,
+            "peakBytes": 6291456
+        },
+        {
+            "build": "9076197c6c110ad0bd51653e65ac410571116472f49652ea50b5b1d32513518b",
+            "requests": 2950,
+            "phpSeconds": 251.456,
+            "p50PhpMs": 75,
+            "p95PhpMs": 148,
+            "maxPhpMs": 2996,
+            "peakBytes": 6291456
+        }
+    ],
+    "buildAtStart": "f3650e7df8a4e45810b80cac1c293e8d17a942dcb4508710244be3e476cbf4f7",
+    "switchedUtc": "2026-12-15T12:47:14Z",
+    "continuousCursor": true,
+    "verified": true
+}

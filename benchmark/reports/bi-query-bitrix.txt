@@ -1,0 +1,71 @@
+b_iblock_element PRIMARY ID
+IBLOCK_ID 1,2
+Plan 0
+i range PRIMARY 2 Using where; Using temporary; Using filesort
+e ALL  50528 Using where; Using join buffer (flat, BNL join)
+f eq_ref PRIMARY 1 Using where
+s ALL  501 Using where
+cursor=0 plan=0 356.04ms
+Plan 1
+e range PRIMARY 50528 Using where
+i eq_ref PRIMARY 1
+f eq_ref PRIMARY 1 Using where
+s ALL  501 Using where
+cursor=0 plan=1 2.07ms
+cursor=10000 plan=0 268.52ms
+cursor=10000 plan=1 1.74ms
+cursor=30000 plan=0 1.43ms
+cursor=30000 plan=1 1.79ms
+cursor=49996 plan=0 1.43ms
+cursor=49996 plan=1 1.44ms
+cursor=50998 plan=0 0.89ms
+cursor=50998 plan=1 0.79ms
+cursor=51000 plan=0 0.92ms
+cursor=51000 plan=1 0.76ms
+IBLOCK_ID 1
+Plan 0
+i const PRIMARY 1
+e range PRIMARY 50528 Using where
+f eq_ref PRIMARY 1 Using where
+s ALL  501 Using where
+cursor=0 plan=0 1.37ms
+Plan 1
+e range PRIMARY 50528 Using where
+i const PRIMARY 1
+f eq_ref PRIMARY 1 Using where
+s ALL  501 Using where
+cursor=0 plan=1 1.39ms
+cursor=10000 plan=0 1.41ms
+cursor=10000 plan=1 1.39ms
+cursor=30000 plan=0 1.78ms
+cursor=30000 plan=1 1.39ms
+cursor=49996 plan=0 3.10ms
+cursor=49996 plan=1 2.89ms
+cursor=50998 plan=0 1.02ms
+cursor=50998 plan=1 1.16ms
+cursor=51000 plan=0 0.89ms
+cursor=51000 plan=1 0.80ms
+IBLOCK_ID 2
+Plan 0
+i const PRIMARY 1
+e ref ix_iblock_element_1 1000 Using index condition; Using where; Using filesort
+f eq_ref PRIMARY 1 Using where
+s ALL  501 Using where
+cursor=0 plan=0 4.32ms
+Plan 1
+e ref ix_iblock_element_1 1000 Using index condition; Using where; Using filesort
+i const PRIMARY 1
+f eq_ref PRIMARY 1 Using where
+s ALL  501 Using where
+cursor=0 plan=1 2.98ms
+cursor=10000 plan=0 3.63ms
+cursor=10000 plan=1 4.01ms
+cursor=30000 plan=0 3.82ms
+cursor=30000 plan=1 3.21ms
+cursor=49996 plan=0 0.97ms
+cursor=49996 plan=1 0.80ms
+cursor=50998 plan=0 0.85ms
+cursor=50998 plan=1 0.93ms
+cursor=51000 plan=0 0.70ms
+cursor=51000 plan=1 0.72ms
+All rows equal

@@ -1,0 +1,11 @@
+{
+  "name": "slaed-migration",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node tests/files.cjs && node tests/wxr.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

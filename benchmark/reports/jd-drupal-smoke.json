@@ -1,0 +1,42 @@
+{
+    "site": "drupal",
+    "mode": "smoke",
+    "build": "f3650e7df8a4e45810b80cac1c293e8d17a942dcb4508710244be3e476cbf4f7",
+    "transport": "Authenticated HTTP using session from Playwright",
+    "memoryLimitMiB": 128,
+    "requestLimitSeconds": 30,
+    "bytes": 1657513,
+    "sha256": "7bdb1f0b68464da6bdf196271b091f7842b73f2cdbe5c712fc36416e56122f9e",
+    "count": 112,
+    "seconds": 1.57,
+    "requests": 9,
+    "p95ms": 320,
+    "maxMs": 320,
+    "peakBytes": 10485760,
+    "maxPhpMs": 311,
+    "manifest": {
+        "id": 1,
+        "format": "SLAED-MIGRATION-1",
+        "source": "drupal",
+        "version": "11.3.0",
+        "php": "8.4.27",
+        "excluded": 1,
+        "created": "2026-12-15T12:38:25+00:00"
+    },
+    "counts": {
+        "start": 1,
+        "user": 5,
+        "cat": 5,
+        "tag": 5,
+        "post": 30,
+        "photo": 3,
+        "page": 3,
+        "comment": 60
+    },
+    "mediaBytes": 1632421,
+    "uniquePhotos": 3,
+    "verified": true,
+    "pending": 6,
+    "replies": 30,
+    "bodySha256": "c943554529067e0f87624f754f69630de809550b3dbf1cec86a1f90e126e385c"
+}

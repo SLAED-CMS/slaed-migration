@@ -1,0 +1,97 @@
+{
+    "version": "11.7.2-MariaDB",
+    "cursor": 50001,
+    "batch": 40,
+    "query": "single comment detail select, no CMS startup",
+    "old": {
+        "elapsed_ms": 2759.11,
+        "plan": [
+            {
+                "select_type": "PRIMARY",
+                "table": "x",
+                "type": "ALL",
+                "key": null,
+                "rows": "48679",
+                "Extra": "Using where; Start temporary; Using temporary; Using filesort"
+            },
+            {
+                "select_type": "PRIMARY",
+                "table": "d",
+                "type": "ref",
+                "key": "post_id",
+                "rows": "1",
+                "Extra": "Using index condition; Using where"
+            },
+            {
+                "select_type": "PRIMARY",
+                "table": "n",
+                "type": "eq_ref",
+                "key": "PRIMARY",
+                "rows": "1",
+                "Extra": "Using where; End temporary"
+            },
+            {
+                "select_type": "DEPENDENT SUBQUERY",
+                "table": "k",
+                "type": "ref",
+                "key": "news_id",
+                "rows": "1",
+                "Extra": "Using where"
+            },
+            {
+                "select_type": "DEPENDENT SUBQUERY",
+                "table": "c",
+                "type": "unique_subquery",
+                "key": "PRIMARY",
+                "rows": "1",
+                "Extra": "Using where"
+            }
+        ]
+    },
+    "new": {
+        "elapsed_ms": 2.14,
+        "plan": [
+            {
+                "select_type": "PRIMARY",
+                "table": "d",
+                "type": "range",
+                "key": "PRIMARY",
+                "rows": "99413",
+                "Extra": "Using where"
+            },
+            {
+                "select_type": "DEPENDENT SUBQUERY",
+                "table": "n",
+                "type": "eq_ref",
+                "key": "PRIMARY",
+                "rows": "1",
+                "Extra": "Using where"
+            },
+            {
+                "select_type": "DEPENDENT SUBQUERY",
+                "table": "x",
+                "type": "ref",
+                "key": "news_id",
+                "rows": "1",
+                "Extra": "Using index condition; Using where"
+            },
+            {
+                "select_type": "DEPENDENT SUBQUERY",
+                "table": "k",
+                "type": "ref",
+                "key": "news_id",
+                "rows": "1",
+                "Extra": "Using where"
+            },
+            {
+                "select_type": "DEPENDENT SUBQUERY",
+                "table": "c",
+                "type": "eq_ref",
+                "key": "PRIMARY",
+                "rows": "1",
+                "Extra": "Using where"
+            }
+        ]
+    },
+    "identicalRows": true
+}

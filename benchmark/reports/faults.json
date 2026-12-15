@@ -1,0 +1,11 @@
+{
+  "events": [
+    "another connection holds GET_LOCK, begin rejected",
+    "declared size exceeds free space, no allocation",
+    "rejected Image 2 is damaged.",
+    "rejected Image 2 is damaged.",
+    "rejected Checksum mismatch. Export a new file.",
+    "rejected Incomplete record or record larger than 16 MiB."
+  ],
+  "tool": "7da9d7647c2f41e3670805dda3a05bb7ce1e338fe07c159b180383b216dcee64"
+}

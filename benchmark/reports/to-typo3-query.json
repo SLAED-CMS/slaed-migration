@@ -1,0 +1,49 @@
+{
+  "baseline": {
+    "cursor": 0,
+    "interrupted": true,
+    "media_references_loaded": false,
+    "rows_requested": 10,
+    "elapsed_s_min": 66
+  },
+  "after": [
+    {
+      "cursor": 0,
+      "rows": 10,
+      "ms": 6.7
+    },
+    {
+      "cursor": 25000,
+      "rows": 10,
+      "ms": 11.41
+    },
+    {
+      "cursor": 50995,
+      "rows": 5,
+      "ms": 5.98
+    },
+    {
+      "selected_root": 1,
+      "ids": [
+        51013
+      ],
+      "excluded": 12
+    },
+    {
+      "selected_root": 51004,
+      "ids": [
+        51004,
+        51005
+      ],
+      "excluded": 51011
+    }
+  ],
+  "media_references_loaded_after": true,
+  "extra_checks": [
+    "second root",
+    "isolated cycle",
+    "missing parent",
+    "restricted ancestor",
+    "hidden ancestor"
+  ]
+}

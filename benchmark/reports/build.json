@@ -1,0 +1,28 @@
+{
+  "tool": "7da9d7647c2f41e3670805dda3a05bb7ce1e338fe07c159b180383b216dcee64",
+  "exclusions": [
+    "adapters/* (export only)",
+    "obsolete wizard comment about password hashing",
+    "line endings"
+  ],
+  "target": "4b35e16e4cc6c063c413146f0d02bc8b1de68631931d3ffe989145d8fdd768fa",
+  "cases": {
+    "tildab": "cc5dcd348b964050db92bc4a5e6f7bc115dec6f90f9dcbd60cf052a3cc3a64fe",
+    "wix": "5168194454587535c3d714f2934bf49268516d06adb010fd1116e30e4ded6f02",
+    "wixrss": "cc5dcd348b964050db92bc4a5e6f7bc115dec6f90f9dcbd60cf052a3cc3a64fe",
+    "ucoz": "5168194454587535c3d714f2934bf49268516d06adb010fd1116e30e4ded6f02",
+    "squarespace": "5168194454587535c3d714f2934bf49268516d06adb010fd1116e30e4ded6f02",
+    "wxr": "cc5dcd348b964050db92bc4a5e6f7bc115dec6f90f9dcbd60cf052a3cc3a64fe",
+    "wordpress": "cc5dcd348b964050db92bc4a5e6f7bc115dec6f90f9dcbd60cf052a3cc3a64fe",
+    "joomla5": "cc5dcd348b964050db92bc4a5e6f7bc115dec6f90f9dcbd60cf052a3cc3a64fe",
+    "joomla6": "cc5dcd348b964050db92bc4a5e6f7bc115dec6f90f9dcbd60cf052a3cc3a64fe",
+    "drupal": "cc5dcd348b964050db92bc4a5e6f7bc115dec6f90f9dcbd60cf052a3cc3a64fe",
+    "dle": "cc5dcd348b964050db92bc4a5e6f7bc115dec6f90f9dcbd60cf052a3cc3a64fe",
+    "bitrix": "cc5dcd348b964050db92bc4a5e6f7bc115dec6f90f9dcbd60cf052a3cc3a64fe",
+    "modx": "183a775f1748b751a6d63a36538f5cf55717a3061eeed5b9af1dc0dbc60fca17",
+    "typo3": "9076197c6c110ad0bd51653e65ac410571116472f49652ea50b5b1d32513518b",
+    "evo": "183a775f1748b751a6d63a36538f5cf55717a3061eeed5b9af1dc0dbc60fca17",
+    "october": "183a775f1748b751a6d63a36538f5cf55717a3061eeed5b9af1dc0dbc60fca17",
+    "instant": "cc5dcd348b964050db92bc4a5e6f7bc115dec6f90f9dcbd60cf052a3cc3a64fe"
+  }
+}

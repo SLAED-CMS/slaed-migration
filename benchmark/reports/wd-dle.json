@@ -1,0 +1,78 @@
+{
+  "cms": "dle",
+  "script_sha256": "183a775f1748b751a6d63a36538f5cf55717a3061eeed5b9af1dc0dbc60fca17",
+  "started": "2026-12-15T12:41:10.218Z",
+  "memory_limit": "128M",
+  "max_execution_time": 30,
+  "manifest": {
+    "id": 1,
+    "format": "SLAED-MIGRATION-1",
+    "source": "dle",
+    "version": "21.0",
+    "home": "http://127.0.0.1:18921",
+    "php": "8.4.27",
+    "excluded": 5,
+    "created": "2026-12-15T12:41:12+00:00"
+  },
+  "elapsedSeconds": 762.431,
+  "bytes": 5502532212,
+  "timings": {
+    "start": {
+      "calls": 1,
+      "p95_ms": 1086,
+      "max_ms": 1086,
+      "sum_ms": 1086
+    },
+    "user": {
+      "calls": 13,
+      "p95_ms": 1033,
+      "max_ms": 1033,
+      "sum_ms": 6418
+    },
+    "cat": {
+      "calls": 13,
+      "p95_ms": 821,
+      "max_ms": 821,
+      "sum_ms": 5532
+    },
+    "tag": {
+      "calls": 3,
+      "p95_ms": 1488,
+      "max_ms": 1488,
+      "sum_ms": 4341
+    },
+    "post": {
+      "calls": 1235,
+      "p95_ms": 1006,
+      "max_ms": 2589,
+      "sum_ms": 627220
+    },
+    "page": {
+      "calls": 11,
+      "p95_ms": 225,
+      "max_ms": 225,
+      "sum_ms": 1784
+    },
+    "comment": {
+      "calls": 501,
+      "p95_ms": 445,
+      "max_ms": 923,
+      "sum_ms": 114943
+    }
+  },
+  "check": {
+    "source": "dle",
+    "records": {
+      "start": 1,
+      "user": 5000,
+      "cat": 500,
+      "tag": 2000,
+      "post": 50000,
+      "photo": 10000,
+      "page": 1000,
+      "comment": 100000
+    },
+    "mediaBytes": 5441355365
+  },
+  "sha256": "4bfa890fe0d62aa50ef01696cd0c2b360e7ed2ad62aa32310586f7293017d066"
+}

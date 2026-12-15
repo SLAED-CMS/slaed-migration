@@ -1,0 +1,25 @@
+{
+    "site": "modx",
+    "mode": "privacy",
+    "build": "183a775f1748b751a6d63a36538f5cf55717a3061eeed5b9af1dc0dbc60fca17",
+    "requests": 5,
+    "changedProfileOptionStatus": 422,
+    "profiles": false,
+    "userRecords": 0,
+    "authorIdsZero": true,
+    "excluded": 7,
+    "restrictedDocument": 2,
+    "firstPageIds": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+    ],
+    "verified": true
+}

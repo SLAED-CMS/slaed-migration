@@ -1,0 +1,11 @@
+{
+    "module": "0bb9fb4ce6f7f4b7627e482c909aeb136b56c5d6d21a216fd8286d08732c24c8",
+    "checks": [
+        "login denied until reset",
+        "current recovery code",
+        "invalid and expired recovery codes",
+        "code invalid after reset",
+        "new password accepted"
+    ],
+    "mailSent": false
+}

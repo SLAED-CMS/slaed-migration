@@ -1,0 +1,39 @@
+{
+  "source": "bitrix",
+  "installer_version": "26.150.0",
+  "authenticated_http": true,
+  "php": "8.4.27",
+  "script_sha256": "183a775f1748b751a6d63a36538f5cf55717a3061eeed5b9af1dc0dbc60fca17",
+  "memory_limit": "128M",
+  "max_execution_time": 30,
+  "http_requests": 5243,
+  "duration_server_log_sec": 649,
+  "duration_granularity_sec": 1,
+  "offline_recheck_sec": 95.437,
+  "counts": {
+    "start": 1,
+    "user": 5000,
+    "cat": 500,
+    "post": 51000,
+    "photo": 10000
+  },
+  "pages_within_posts": 0,
+  "excluded": 5,
+  "raw_media_bytes": 5441355365,
+  "package_bytes": 5464123793,
+  "verified_record_chain": "38929e62c70b2a9cccb3c27722ccfb1ee0384e19082bcf75689c23ae26d23da4",
+  "unique_sha256": 10000,
+  "checks": [
+    "hosting_proof",
+    "invalid_token_rejected",
+    "no_hidden_sentinels",
+    "increasing_ids",
+    "authors",
+    "category_links",
+    "post_types",
+    "all_image_hashes",
+    "source_manifest_hash_and_path",
+    "record_chain"
+  ],
+  "windows_worker_peak_working_set_bytes": 35475456
+}

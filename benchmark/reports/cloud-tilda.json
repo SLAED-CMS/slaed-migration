@@ -1,0 +1,37 @@
+{
+  "started": "2026-12-15T13:17:24.212Z",
+  "build": "7da9d7647c2f41e3670805dda3a05bb7ce1e338fe07c159b180383b216dcee64",
+  "source": "3b30dc8fe3e9f4c41c836107b8645ad6bae44de7e0d0660d782e905c79caba8b",
+  "runtime": "v26.14.0",
+  "modes": {
+    "tilda": {
+      "parts": 1,
+      "inputBytes": 8672337,
+      "expected": {
+        "post": 50000,
+        "page": 0,
+        "cat": 500,
+        "tag": 0,
+        "comment": 0
+      },
+      "parseMs": 390.3,
+      "encodeMs": 1953.2,
+      "sampledPeakJsHeapBytes": 45863544,
+      "sampledPeakHeapPlusEmbedderAndBackingBytes": 64853836,
+      "actual": {
+        "post": 50000,
+        "page": 0,
+        "cat": 500,
+        "tag": 0,
+        "comment": 0
+      },
+      "bytes": 20018008,
+      "sha256": "78a7621b4ef8ca09b3ff919310cfd4753d5ef86248258b300b3658f2c1ffdb18",
+      "chain": "9b2b21532539d7d314a29043bc1fedfef5f57ffb6011fe4c7eaab18f1da01434",
+      "verifyMs": 846.8,
+      "passed": true
+    }
+  },
+  "browser": "159.0.8154.6",
+  "finished": "2026-12-15T13:17:28.694Z"
+}

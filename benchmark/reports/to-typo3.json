@@ -1,0 +1,37 @@
+{
+    "source": "typo3",
+    "environment": "TYPO3 13.4.42 official setup + SQL fixtures",
+    "php": "8.4.27",
+    "database": "11.7.2-MariaDB",
+    "memory_limit": "128M",
+    "max_execution_time": 30,
+    "exporter_sha256": "5168194454587535c3d714f2934bf49268516d06adb010fd1116e30e4ded6f02",
+    "authenticated_http": true,
+    "post_requests": 5231,
+    "elapsed_s": 398.837,
+    "median_ms": 73.29,
+    "p95_ms": 111.01,
+    "max_ms": 450.92,
+    "peak_bytes": 4194304,
+    "package_bytes": 5484574350,
+    "records": {
+        "start": 1,
+        "user": 5000,
+        "cat": 0,
+        "post": 0,
+        "photo": 10000,
+        "page": 51000
+    },
+    "excluded": 3,
+    "media_bytes": 5441355365,
+    "verified": [
+        "footer",
+        "chain",
+        "IDs",
+        "relationships",
+        "inline media",
+        "private content excluded",
+        "UTF-8",
+        "10000 unique SHA-256 digests vs source"
+    ]
+}

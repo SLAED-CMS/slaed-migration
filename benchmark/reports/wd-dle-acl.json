@@ -1,0 +1,132 @@
+{
+    "all": {
+        "post": {
+            "ids": [
+                4,
+                6,
+                16
+            ],
+            "batches": 4
+        },
+        "tag": {
+            "ids": [
+                2
+            ],
+            "batches": 1
+        },
+        "comment": {
+            "ids": [
+                2,
+                3,
+                8
+            ],
+            "batches": 2
+        },
+        "page": {
+            "ids": [
+                5,
+                7,
+                9,
+                11,
+                13,
+                15,
+                17
+            ],
+            "batches": 3
+        }
+    },
+    "1,8": {
+        "post": {
+            "ids": [
+                16
+            ],
+            "batches": 2
+        },
+        "tag": {
+            "ids": [
+                8
+            ],
+            "batches": 1
+        },
+        "comment": {
+            "ids": [
+                8
+            ],
+            "batches": 2
+        },
+        "page": {
+            "ids": [
+                5,
+                7,
+                9,
+                11,
+                13,
+                15,
+                17
+            ],
+            "batches": 3
+        }
+    },
+    "1,2,8": {
+        "post": {
+            "ids": [
+                4,
+                6,
+                16
+            ],
+            "batches": 4
+        },
+        "tag": {
+            "ids": [
+                2
+            ],
+            "batches": 1
+        },
+        "comment": {
+            "ids": [
+                2,
+                3,
+                8
+            ],
+            "batches": 2
+        },
+        "page": {
+            "ids": [
+                5,
+                7,
+                9,
+                11,
+                13,
+                15,
+                17
+            ],
+            "batches": 3
+        }
+    },
+    "1,3": {
+        "post": {
+            "ids": [],
+            "batches": 1
+        },
+        "tag": {
+            "ids": [],
+            "batches": 1
+        },
+        "comment": {
+            "ids": [],
+            "batches": 1
+        },
+        "page": {
+            "ids": [
+                5,
+                7,
+                9,
+                11,
+                13,
+                15,
+                17
+            ],
+            "batches": 3
+        }
+    }
+}

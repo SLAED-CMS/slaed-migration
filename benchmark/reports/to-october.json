@@ -1,0 +1,36 @@
+{
+    "source": "october",
+    "environment": "RainLab Blog 2.0.2 CREATE migrations on Illuminate Database, simulated October markers, no licensed core",
+    "php": "8.4.27",
+    "database": "11.7.2-MariaDB",
+    "memory_limit": "128M",
+    "max_execution_time": 30,
+    "exporter_sha256": "5168194454587535c3d714f2934bf49268516d06adb010fd1116e30e4ded6f02",
+    "authenticated_http": true,
+    "post_requests": 5018,
+    "elapsed_s": 308.589,
+    "median_ms": 59.39,
+    "p95_ms": 90.67,
+    "max_ms": 662.89,
+    "peak_bytes": 4194304,
+    "package_bytes": 5481298314,
+    "records": {
+        "start": 1,
+        "user": 0,
+        "cat": 500,
+        "post": 50000,
+        "photo": 10000
+    },
+    "excluded": 3,
+    "media_bytes": 5441355365,
+    "verified": [
+        "footer",
+        "chain",
+        "IDs",
+        "relationships",
+        "inline media",
+        "private content excluded",
+        "UTF-8",
+        "10000 unique SHA-256 digests vs source"
+    ]
+}

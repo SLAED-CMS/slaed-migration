@@ -1,0 +1,43 @@
+// Optional developer test. No network, packages or CMS installation required.
+const fs=require('node:fs');
+const vm=require('node:vm');
+const assert=require('node:assert/strict');
+const {webcrypto,createHash}=require('node:crypto');
+const code=fs.readFileSync(require('node:path').join(__dirname,'../templates/files.js'),'utf8');
+const fields={format:{value:'tilda'},origin:{value:'https://demo.example.org'},publicFile:{checked:true},
+    columns:{querySelectorAll:()=>['title','body','category','status','date','url','author'].map((key,i)=>({id:'col_'+key,value:String(i)}))},
+    allowedValue:{value:'Y'}};
+const sandbox={crypto:webcrypto,TextEncoder,Blob,URL,el:id=>fields[id],L:new Proxy({},{get:(_,key)=>key})};
+vm.createContext(sandbox);
+vm.runInContext(code+'\nthis.setExternal=v=>{external=v}',sandbox);
+const csv=sandbox.parseCsv;
+for(const bad of ['missing','a,b\n"unclosed,x','a,b\n1,2,3','a,a\n1,2','a,b\n"x"junk,2'])assert.throws(()=>csv(bad));
+assert.equal(csv('foo,bar\r\n"Привет, мир",1').rows[0][0],'Привет, мир');
+assert.equal(sandbox.validAddress('javascript:alert(1)'),'');
+assert.equal(sandbox.validAddress('https://user:pass@example.org'),'');
+assert.equal(sandbox.fileDate('30.11.2020 10:11'),'2020-11-30 10:11:00');
+assert.equal(sandbox.fileDate('2099-12-01'),'');
+assert.equal(sandbox.fileDate('invalid'),'');
+assert.throws(()=>sandbox.parseFeed('<!DOCTYPE rss SYSTEM "x"><rss/>'),/badExternal/);
+const data=csv('Title;Text;Category;Visibility;Date;Direct Link;Author Name\r\n'+
+    'Открытый;"Строка 1;\nСтрока ""2""";One|Two;Y;2020-01-02;/post;Alice\r\n'+
+    'Hidden;secret;Other;N;2020-01-02;/private;Bob\nLater;secret;Other;Y;2099-01-01;/later;Bob');
+sandbox.setExternal(data);
+(async()=>{
+    const make=async()=>await (await sandbox.convertFile()).text();
+    const text=await make();
+    assert.equal(text,await make(),'The same file and options must be resumable');
+    assert(!text.includes('secret'));
+    const lines=text.trimEnd().split('\n'),footer=JSON.parse(lines.pop());
+    let chain='0'.repeat(64);
+    for(const line of lines)chain=createHash('sha256').update(chain+line+'\n').digest('hex');
+    assert.deepEqual(footer,['end',4,chain]);
+    const records=lines.map(line=>JSON.parse(line)[2]);
+    assert.equal(records[0].excluded,2);
+    assert.deepEqual(records[3].cats,[1,2]);
+    assert.equal(records[3].byline,'Alice');
+    assert.equal(records[3].url,'https://demo.example.org/post');
+    fields.allowedValue.value='N';await assert.rejects(make,/publicValue/);
+    fields.publicFile.checked=false;await assert.rejects(make,/publicOnly/);
+    console.log('OK. CSV quoting, shape, visibility, dates, links, consent, deterministic package, integrity and XML declarations.');
+})().catch(err=>{console.error(err);process.exitCode=1});

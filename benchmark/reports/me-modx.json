@@ -1,0 +1,59 @@
+{
+    "cms": "modx",
+    "archive": "modx-3.2.4-pl",
+    "installerVersion": "3.2.4-pl",
+    "php": "8.4.27",
+    "database": "11.7.2-MariaDB",
+    "scriptSha256": "14517530c4204f98e59cde1e7a68d708ac4473e6f65a49108ada4ac2884db300",
+    "server": {
+        "memory_limit": "128M",
+        "max_execution_time": 30,
+        "peakBytes": 6291456,
+        "responses": {
+            "403": 2,
+            "200": 5233
+        }
+    },
+    "seconds": 307.611,
+    "exportRequests": 5231,
+    "repeatedRequest": 151,
+    "p50ms": 53.665,
+    "p95ms": 99.843,
+    "maxMs": 425.718,
+    "manifest": {
+        "id": 1,
+        "format": "SLAED-MIGRATION-1",
+        "source": "modx",
+        "version": "3.2.4-pl",
+        "home": "http://127.0.0.1:18914",
+        "php": "8.4.27",
+        "excluded": 6,
+        "created": "2026-12-15T12:38:19+00:00"
+    },
+    "site": "modx",
+    "mode": "full",
+    "transport": "Authenticated HTTP with hosting marker and CSRF token",
+    "build": "14517530c4204f98e59cde1e7a68d708ac4473e6f65a49108ada4ac2884db300",
+    "memoryLimitMiB": 128,
+    "requestLimitSeconds": 30,
+    "peakBytes": 6291456,
+    "requests": 5231,
+    "bytes": 5502386875,
+    "sha256": "e037b79e1b7bf9f5e25e1d65cc2c1d7fe3ada72bcdf9b22d3b152d391a530d63",
+    "verified": true,
+    "uniquePhotos": 10000,
+    "count": 66001,
+    "counts": {
+        "start": 1,
+        "user": 5000,
+        "page": 51000,
+        "photo": 10000
+    },
+    "rootPages": 1000,
+    "children": 50000,
+    "cmsLinks": 500,
+    "mediaBytes": 5441355365,
+    "packageBytes": 5502386875,
+    "chainSha256": "52d5f21c05963962df252081326ce88a3133925db481633b0e40c9724b0eeed9",
+    "verifiedSeconds": 118.289
+}

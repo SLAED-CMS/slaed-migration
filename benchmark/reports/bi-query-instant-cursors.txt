@@ -1,0 +1,8 @@
+news OK
+articles OK
+news+articles OK
+pages OK
+news+pages OK
+articles+pages OK
+news+articles+pages OK
+182 cursor comparisons passed

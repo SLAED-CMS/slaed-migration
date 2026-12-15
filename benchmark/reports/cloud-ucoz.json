@@ -1,0 +1,37 @@
+{
+  "started": "2026-12-15T13:17:24.212Z",
+  "build": "7da9d7647c2f41e3670805dda3a05bb7ce1e338fe07c159b180383b216dcee64",
+  "source": "3b30dc8fe3e9f4c41c836107b8645ad6bae44de7e0d0660d782e905c79caba8b",
+  "runtime": "v26.14.0",
+  "modes": {
+    "ucoz": {
+      "parts": 1,
+      "inputBytes": 13845496,
+      "expected": {
+        "post": 50000,
+        "page": 0,
+        "cat": 500,
+        "tag": 0,
+        "comment": 0
+      },
+      "parseMs": 1522.9,
+      "encodeMs": 1381.6,
+      "sampledPeakJsHeapBytes": 19717156,
+      "sampledPeakHeapPlusEmbedderAndBackingBytes": 131203105,
+      "actual": {
+        "post": 50000,
+        "page": 0,
+        "cat": 500,
+        "tag": 0,
+        "comment": 0
+      },
+      "bytes": 16926932,
+      "sha256": "798c3c678f8db0a2db3b0bbe5451c4191434ee134673a455704a52fbd30fc66b",
+      "chain": "e52d48ed4dbc13dd07145bdc2f9c589a7e70aa34bae73647e6270f7fe480bdfd",
+      "verifyMs": 663.7,
+      "passed": true
+    }
+  },
+  "browser": "159.0.8154.6",
+  "finished": "2026-12-15T13:17:41.040Z"
+}

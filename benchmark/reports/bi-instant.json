@@ -1,0 +1,39 @@
+{
+  "source": "instant",
+  "installer_version": "2.18.3",
+  "authenticated_http": true,
+  "php": "8.4.27",
+  "script_sha256": "14517530c4204f98e59cde1e7a68d708ac4473e6f65a49108ada4ac2884db300",
+  "memory_limit": "128M",
+  "max_execution_time": 30,
+  "http_requests": 5243,
+  "duration_server_log_sec": 746,
+  "duration_granularity_sec": 1,
+  "offline_recheck_sec": 61.594,
+  "counts": {
+    "start": 1,
+    "user": 5000,
+    "cat": 500,
+    "post": 51000,
+    "photo": 10000
+  },
+  "pages_within_posts": 1000,
+  "excluded": 17,
+  "raw_media_bytes": 5441355365,
+  "package_bytes": 5464870239,
+  "verified_record_chain": "9a1c806698969922091a11179f8d6bf6e514c440c5c1d8ee34f0f35f0b8f6675",
+  "unique_sha256": 10000,
+  "checks": [
+    "hosting_proof",
+    "invalid_token_rejected",
+    "no_hidden_sentinels",
+    "increasing_ids",
+    "authors",
+    "category_links",
+    "post_types",
+    "all_image_hashes",
+    "source_manifest_hash_and_path",
+    "record_chain"
+  ],
+  "windows_worker_peak_working_set_bytes": 35037184
+}

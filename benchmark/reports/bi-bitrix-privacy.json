@@ -1,0 +1,15 @@
+{
+    "source": "bitrix",
+    "scope": "2",
+    "profiles": false,
+    "user_records": 0,
+    "anonymous_posts": 1000,
+    "requests": 106,
+    "unknown_or_restricted_scope": 422,
+    "profile_option_changed": 422,
+    "scope_changed": 422,
+    "tampered_cursor": 422,
+    "memory_limit": "128M",
+    "max_execution_time": 30,
+    "http_p95_ms": 168.07
+}

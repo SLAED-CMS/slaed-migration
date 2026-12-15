@@ -1,0 +1,37 @@
+{
+  "started": "2026-12-15T13:17:24.212Z",
+  "build": "7da9d7647c2f41e3670805dda3a05bb7ce1e338fe07c159b180383b216dcee64",
+  "source": "3b30dc8fe3e9f4c41c836107b8645ad6bae44de7e0d0660d782e905c79caba8b",
+  "runtime": "v26.14.0",
+  "modes": {
+    "wix": {
+      "parts": 1,
+      "inputBytes": 8972317,
+      "expected": {
+        "post": 50000,
+        "page": 0,
+        "cat": 500,
+        "tag": 0,
+        "comment": 0
+      },
+      "parseMs": 388.8,
+      "encodeMs": 1900.4,
+      "sampledPeakJsHeapBytes": 51734584,
+      "sampledPeakHeapPlusEmbedderAndBackingBytes": 71325074,
+      "actual": {
+        "post": 50000,
+        "page": 0,
+        "cat": 500,
+        "tag": 0,
+        "comment": 0
+      },
+      "bytes": 19818004,
+      "sha256": "23418d80dba3ba92368f841d228b51119ef6d45d950a7a24fcafd6b63945b9ae",
+      "chain": "4aedd7f021e0c0eac6a48e8fadb1416908941cf95f21e5fbd6f00b9e6d5e15a7",
+      "verifyMs": 1051.7,
+      "passed": true
+    }
+  },
+  "browser": "159.0.8154.6",
+  "finished": "2026-12-15T13:17:33.157Z"
+}

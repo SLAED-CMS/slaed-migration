@@ -1,0 +1,268 @@
+{
+    "baseline": "SlaedMove\\originalDrupalBatch",
+    "post": {
+        "0": {
+            "rows": 24,
+            "after": 12,
+            "sha256": "8c94064e8ab23980d239c1259ac9714d5d0cae46c450ad9c7bf0f5815a0aeba6",
+            "times": {
+                "chunk": {
+                    "queries": 30,
+                    "ms": 205.4
+                },
+                "batch": {
+                    "queries": 1,
+                    "ms": 40.7
+                }
+            }
+        },
+        "9984": {
+            "rows": 24,
+            "after": 9996,
+            "sha256": "4de4d335341b075f56a78e5f4fa620d2dd64a4d230ebae6f0ad3e612da52b01e",
+            "times": {
+                "chunk": {
+                    "queries": 14,
+                    "ms": 52.9
+                },
+                "batch": {
+                    "queries": 1,
+                    "ms": 39.2
+                }
+            }
+        },
+        "12500": {
+            "rows": 48,
+            "after": 12548,
+            "sha256": "c1062cd2ad14926ff8caa3b83321c4a394d57d0bc9ff9ad26cfa5164d9ee50ee",
+            "times": {
+                "chunk": {
+                    "queries": 14,
+                    "ms": 28.6
+                },
+                "batch": {
+                    "queries": 10,
+                    "ms": 117.8
+                }
+            }
+        },
+        "34998": {
+            "rows": 12,
+            "after": 35010,
+            "sha256": "e8546c2ded9319a376fffc0bd79f841169f4bacdaf5dfed04c3132d7b5809917",
+            "times": {
+                "chunk": {
+                    "queries": 14,
+                    "ms": 18.6
+                },
+                "batch": {
+                    "queries": 1,
+                    "ms": 12.1
+                }
+            }
+        },
+        "49992": {
+            "rows": 12,
+            "after": 50004,
+            "sha256": "cf8285143c5c7879b0693523e024c7c2e31ed9839cfbf32e22bbe08ea72eae98",
+            "times": {
+                "chunk": {
+                    "queries": 7,
+                    "ms": 11.6
+                },
+                "batch": {
+                    "queries": 1,
+                    "ms": 3.5
+                }
+            }
+        },
+        "50990": {
+            "rows": 10,
+            "after": 51000,
+            "sha256": "ad8042dbf134a64c34b90ff457cca58148fe60270390707154d3e24f39c72ce6",
+            "times": {
+                "chunk": {
+                    "queries": 2,
+                    "ms": 5.2
+                },
+                "batch": {
+                    "queries": 1,
+                    "ms": 2.1
+                }
+            }
+        },
+        "51000": {
+            "rows": 0,
+            "after": 51000,
+            "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+            "times": {
+                "chunk": {
+                    "queries": 1,
+                    "ms": 0.5
+                },
+                "batch": {
+                    "queries": 1,
+                    "ms": 0.3
+                }
+            }
+        }
+    },
+    "comment": {
+        "0": {
+            "rows": 40,
+            "after": 40,
+            "sha256": "956f7252495f81f50db6b6b8362a08fa89e61013b24524b89411fe36ae154e99",
+            "times": {
+                "chunk": {
+                    "queries": 56,
+                    "ms": 38.8
+                },
+                "batch": {
+                    "queries": 1,
+                    "ms": 5.1
+                }
+            }
+        },
+        "21100": {
+            "rows": 40,
+            "after": 21140,
+            "sha256": "16f76a3c45ab073ee67afe592e771a5449e6cb72f27c2fdfa19d1a2d93895181",
+            "times": {
+                "chunk": {
+                    "queries": 62,
+                    "ms": 38.9
+                },
+                "batch": {
+                    "queries": 1,
+                    "ms": 5.1
+                }
+            }
+        },
+        "99992": {
+            "rows": 8,
+            "after": 100000,
+            "sha256": "9fc3147477d92cca4d22f8c9aa893be6454a24b64b846a01c3cc16956bc3fcbd",
+            "times": {
+                "chunk": {
+                    "queries": 10,
+                    "ms": 6.8
+                },
+                "batch": {
+                    "queries": 1,
+                    "ms": 1.3
+                }
+            }
+        },
+        "100000": {
+            "rows": 0,
+            "after": 100000,
+            "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+            "times": {
+                "chunk": {
+                    "queries": 1,
+                    "ms": 0.4
+                },
+                "batch": {
+                    "queries": 1,
+                    "ms": 0.3
+                }
+            }
+        }
+    },
+    "cat": {
+        "0": {
+            "rows": 40,
+            "after": 40,
+            "sha256": "6ba605e9c7753ac1d4fc6783fcad18469085f7671bdddfa988fd58281e7e67cf",
+            "times": {
+                "chunk": {
+                    "queries": 2,
+                    "ms": 3.6
+                },
+                "batch": {
+                    "queries": 1,
+                    "ms": 1.2
+                }
+            }
+        },
+        "499": {
+            "rows": 1,
+            "after": 500,
+            "sha256": "e721b46456d30fd4cadbf5a97c0194753d6c9df47cd61d9f7f21ea9d228bd075",
+            "times": {
+                "chunk": {
+                    "queries": 1,
+                    "ms": 0.7
+                },
+                "batch": {
+                    "queries": 1,
+                    "ms": 0.6
+                }
+            }
+        }
+    },
+    "tag": {
+        "0": {
+            "rows": 40,
+            "after": 540,
+            "sha256": "0576d712abdbb9bcddf1750985c450bc5d945a643cc92dbee831962510c6e01f",
+            "times": {
+                "chunk": {
+                    "queries": 3,
+                    "ms": 6
+                },
+                "batch": {
+                    "queries": 1,
+                    "ms": 1.5
+                }
+            }
+        },
+        "2499": {
+            "rows": 1,
+            "after": 2500,
+            "sha256": "b5b69f9df641bd3710eed4baf61ecfd4fe69fda4e727c57a8099ac46194402e7",
+            "times": {
+                "chunk": {
+                    "queries": 1,
+                    "ms": 0.6
+                },
+                "batch": {
+                    "queries": 1,
+                    "ms": 0.5
+                }
+            }
+        }
+    },
+    "user": {
+        "0": {
+            "rows": 40,
+            "after": 40,
+            "sha256": "c1d389c60f1415b5a68a3f12282b2137d3a67462b1ed1345babd718e616b0b95",
+            "times": {
+                "chunk": {
+                    "queries": 1,
+                    "ms": 2.1
+                },
+                "batch": {
+                    "queries": 1,
+                    "ms": 0.6
+                }
+            }
+        },
+        "4999": {
+            "rows": 1,
+            "after": 5000,
+            "sha256": "d40a5c5adbb8e6704ca8589955fb7d5d96df17c41e47a4e5ebba51b818eec624",
+            "times": {
+                "chunk": {
+                    "queries": 1,
+                    "ms": 0.4
+                },
+                "batch": {
+                    "queries": 1,
+                    "ms": 0.3
+                }
+            }
+        }
+    }
+}

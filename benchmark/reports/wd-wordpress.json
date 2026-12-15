@@ -1,0 +1,78 @@
+{
+  "cms": "wordpress",
+  "script_sha256": "5168194454587535c3d714f2934bf49268516d06adb010fd1116e30e4ded6f02",
+  "started": "2026-12-15T12:38:40.091Z",
+  "memory_limit": "128M",
+  "max_execution_time": 30,
+  "manifest": {
+    "id": 1,
+    "format": "SLAED-MIGRATION-1",
+    "source": "wordpress",
+    "version": "7.2",
+    "home": "http://127.0.0.1:18920",
+    "php": "8.4.27",
+    "excluded": 5,
+    "created": "2026-12-15T12:38:44+00:00"
+  },
+  "elapsedSeconds": 949.475,
+  "bytes": 5502484170,
+  "timings": {
+    "start": {
+      "calls": 1,
+      "p95_ms": 128,
+      "max_ms": 128,
+      "sum_ms": 128
+    },
+    "user": {
+      "calls": 126,
+      "p95_ms": 143,
+      "max_ms": 181,
+      "sum_ms": 13444
+    },
+    "cat": {
+      "calls": 13,
+      "p95_ms": 150,
+      "max_ms": 150,
+      "sum_ms": 1675
+    },
+    "tag": {
+      "calls": 51,
+      "p95_ms": 298,
+      "max_ms": 314,
+      "sum_ms": 8798
+    },
+    "post": {
+      "calls": 851,
+      "p95_ms": 661,
+      "max_ms": 1014,
+      "sum_ms": 379782
+    },
+    "comment": {
+      "calls": 1251,
+      "p95_ms": 298,
+      "max_ms": 1273,
+      "sum_ms": 228870
+    },
+    "photo": {
+      "calls": 834,
+      "p95_ms": 1178,
+      "max_ms": 2810,
+      "sum_ms": 312781
+    }
+  },
+  "check": {
+    "source": "wordpress",
+    "records": {
+      "start": 1,
+      "user": 5000,
+      "cat": 500,
+      "tag": 2000,
+      "post": 50000,
+      "page": 1000,
+      "comment": 100000,
+      "photo": 10000
+    },
+    "mediaBytes": 5441355365
+  },
+  "sha256": "26473fa09983a733df23441e95e6b48482844ed215c263b316ed8ef3b2b5de6c"
+}

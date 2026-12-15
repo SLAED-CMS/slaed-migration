@@ -1,0 +1,11 @@
+{
+    "news": 50000,
+    "pages": 1000,
+    "replies": 50000,
+    "pending": 5000,
+    "comments": 100000,
+    "images": 10000,
+    "authors": 5000,
+    "cats": 500,
+    "tags": 2000
+}

@@ -1,0 +1,267 @@
+{
+  "started": "2026-12-15T13:17:24.212Z",
+  "build": "7da9d7647c2f41e3670805dda3a05bb7ce1e338fe07c159b180383b216dcee64",
+  "source": "3b30dc8fe3e9f4c41c836107b8645ad6bae44de7e0d0660d782e905c79caba8b",
+  "runtime": "v26.14.0",
+  "modes": {
+    "boundary": {
+      "passed": true,
+      "checks": [
+        {
+          "m": "tilda",
+          "which": "rows+",
+          "expected": false,
+          "ready": false,
+          "why": "externalLimit",
+          "ms": 27,
+          "bytes": 600023
+        },
+        {
+          "m": "tilda",
+          "which": "bytes",
+          "expected": true,
+          "ready": true,
+          "why": "",
+          "ms": 490,
+          "bytes": 16777216
+        },
+        {
+          "m": "tilda",
+          "which": "bytes+",
+          "expected": false,
+          "ready": false,
+          "why": "externalLimit",
+          "ms": 0,
+          "bytes": 16777217
+        },
+        {
+          "m": "wix",
+          "which": "rows+",
+          "expected": false,
+          "ready": false,
+          "why": "externalLimit",
+          "ms": 29,
+          "bytes": 600023
+        },
+        {
+          "m": "wix",
+          "which": "bytes",
+          "expected": true,
+          "ready": true,
+          "why": "",
+          "ms": 456,
+          "bytes": 16777216
+        },
+        {
+          "m": "wix",
+          "which": "bytes+",
+          "expected": false,
+          "ready": false,
+          "why": "externalLimit",
+          "ms": 0,
+          "bytes": 16777217
+        },
+        {
+          "m": "wixrss",
+          "which": "rows+",
+          "expected": false,
+          "ready": false,
+          "why": "externalLimit",
+          "ms": 178,
+          "bytes": 3200094
+        },
+        {
+          "m": "wixrss",
+          "which": "bytes",
+          "expected": true,
+          "ready": true,
+          "why": "",
+          "ms": 136,
+          "bytes": 16777216
+        },
+        {
+          "m": "wixrss",
+          "which": "bytes+",
+          "expected": false,
+          "ready": false,
+          "why": "externalLimit",
+          "ms": 0,
+          "bytes": 16777217
+        },
+        {
+          "m": "ucoz",
+          "which": "rows+",
+          "expected": false,
+          "ready": false,
+          "why": "externalLimit",
+          "ms": 211,
+          "bytes": 3200094
+        },
+        {
+          "m": "ucoz",
+          "which": "bytes",
+          "expected": true,
+          "ready": true,
+          "why": "",
+          "ms": 147,
+          "bytes": 16777216
+        },
+        {
+          "m": "ucoz",
+          "which": "bytes+",
+          "expected": false,
+          "ready": false,
+          "why": "externalLimit",
+          "ms": 0,
+          "bytes": 16777217
+        },
+        {
+          "m": "wxr",
+          "which": "rows+",
+          "expected": false,
+          "ready": false,
+          "why": "wxrLimit",
+          "ms": 211,
+          "bytes": 2600268
+        },
+        {
+          "m": "wxr",
+          "which": "bytes",
+          "expected": true,
+          "ready": true,
+          "why": "",
+          "ms": 143,
+          "bytes": 16777216
+        },
+        {
+          "m": "wxr",
+          "which": "bytes+",
+          "expected": false,
+          "ready": false,
+          "why": "wxrLimit",
+          "ms": 1,
+          "bytes": 16777217
+        },
+        {
+          "m": "squarespace",
+          "which": "rows+",
+          "expected": false,
+          "ready": false,
+          "why": "wxrLimit",
+          "ms": 209,
+          "bytes": 2600268
+        },
+        {
+          "m": "squarespace",
+          "which": "bytes",
+          "expected": true,
+          "ready": true,
+          "why": "",
+          "ms": 142,
+          "bytes": 16777216
+        },
+        {
+          "m": "squarespace",
+          "which": "bytes+",
+          "expected": false,
+          "ready": false,
+          "why": "wxrLimit",
+          "ms": 0,
+          "bytes": 16777217
+        },
+        {
+          "m": "tilda",
+          "which": "columns",
+          "expected": true,
+          "ready": true,
+          "why": "",
+          "ms": 23,
+          "bytes": 1947
+        },
+        {
+          "m": "tilda",
+          "which": "columns+",
+          "expected": false,
+          "ready": false,
+          "why": "externalLimit",
+          "ms": 2,
+          "bytes": 1955
+        },
+        {
+          "m": "tilda",
+          "which": "cells",
+          "expected": true,
+          "ready": true,
+          "why": "",
+          "ms": 74,
+          "bytes": 1860227
+        },
+        {
+          "m": "tilda",
+          "which": "cells+",
+          "expected": false,
+          "ready": false,
+          "why": "externalLimit",
+          "ms": 50,
+          "bytes": 1860289
+        },
+        {
+          "m": "wxr",
+          "which": "files",
+          "expected": true,
+          "ready": true,
+          "why": "",
+          "ms": 76,
+          "bytes": 26892
+        },
+        {
+          "m": "squarespace",
+          "which": "files+",
+          "expected": false,
+          "ready": false,
+          "why": "wxrLimit",
+          "ms": 0,
+          "bytes": 27162
+        },
+        {
+          "m": "wxr",
+          "which": "splitBytes",
+          "expected": true,
+          "ready": true,
+          "why": "",
+          "ms": 94,
+          "bytes": 16777216
+        },
+        {
+          "m": "wxr",
+          "which": "splitBytes+",
+          "expected": false,
+          "ready": false,
+          "why": "wxrLimit",
+          "ms": 0,
+          "bytes": 16777217
+        },
+        {
+          "m": "wxr",
+          "which": "splitComments",
+          "expected": true,
+          "ready": true,
+          "why": "",
+          "ms": 1074,
+          "bytes": 7489130
+        },
+        {
+          "m": "wxr",
+          "which": "splitComments+",
+          "expected": false,
+          "ready": false,
+          "why": "wxrLimit",
+          "ms": 473,
+          "bytes": 7489280
+        }
+      ]
+    }
+  },
+  "browser": "159.0.8154.6",
+  "finished": "2026-12-15T13:17:57.576Z"
+}

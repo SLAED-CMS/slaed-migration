@@ -1,0 +1,64 @@
+{
+    "site": "drupal",
+    "mode": "full",
+    "transport": "Authenticated HTTP using session from Playwright",
+    "memoryLimitMiB": 128,
+    "requestLimitSeconds": 30,
+    "bytes": 5484019939,
+    "sha256": "1aa6f9e5395ac2812ed1203d3e4542d346d9ad03f8acfd8368d33776b1cb62a6",
+    "count": 168501,
+    "seconds": 1427.328,
+    "requests": 2902,
+    "p95ms": 1121,
+    "maxMs": 2624,
+    "peakBytes": 16777216,
+    "maxPhpMs": 2013,
+    "manifest": {
+        "id": 1,
+        "format": "SLAED-MIGRATION-1",
+        "source": "drupal",
+        "version": "11.3.0",
+        "php": "8.4.27",
+        "excluded": 1,
+        "created": "2026-12-15T12:38:45+00:00"
+    },
+    "counts": {
+        "start": 1,
+        "user": 5000,
+        "cat": 500,
+        "tag": 2000,
+        "post": 50000,
+        "photo": 10000,
+        "page": 1000,
+        "comment": 100000
+    },
+    "mediaBytes": 5441355365,
+    "pending": 10000,
+    "replies": 50000,
+    "uniquePhotos": 10000,
+    "bodySha256": "0c77c651b709a6165eda8a24e9ce5d78c15456b13295d176c62ca638b122b305",
+    "builds": [
+        {
+            "build": "f3650e7df8a4e45810b80cac1c293e8d17a942dcb4508710244be3e476cbf4f7",
+            "requests": 1553,
+            "phpSeconds": 551.437,
+            "p50PhpMs": 330,
+            "p95PhpMs": 634,
+            "maxPhpMs": 2013,
+            "peakBytes": 6291456
+        },
+        {
+            "build": "cc5dcd348b964050db92bc4a5e6f7bc115dec6f90f9dcbd60cf052a3cc3a64fe",
+            "requests": 1349,
+            "phpSeconds": 694.471,
+            "p50PhpMs": 448,
+            "p95PhpMs": 1061,
+            "maxPhpMs": 1921,
+            "peakBytes": 16777216
+        }
+    ],
+    "buildAtStart": "f3650e7df8a4e45810b80cac1c293e8d17a942dcb4508710244be3e476cbf4f7",
+    "switchedUtc": "2026-12-15T12:49:13Z",
+    "continuousCursor": true,
+    "verified": true
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:wp="http://wordpress.org/export/1.2/" xmlns:dc="http://purl.org/dc/elements/1.1/"
+ xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:excerpt="http://wordpress.org/export/1.2/excerpt/">
+<channel><title>Example</title><link>https://demo.squarespace.com</link><wp:wxr_version>1.2</wp:wxr_version>
+<wp:author><wp:author_id>-5</wp:author_id><wp:author_login>author@example.org</wp:author_login><wp:author_display_name>Jane</wp:author_display_name></wp:author>
+<wp:category><wp:term_id>7</wp:term_id><wp:category_nicename>parent</wp:category_nicename><wp:cat_name>Parent</wp:cat_name></wp:category>
+<wp:category><wp:term_id>8</wp:term_id><wp:category_nicename>story</wp:category_nicename><wp:category_parent>parent</wp:category_parent><wp:cat_name>Story</wp:cat_name></wp:category>
+<item><title>Public</title><link>/blog/public</link><dc:creator>author@example.org</dc:creator>
+<excerpt:encoded><![CDATA[Summary]]></excerpt:encoded><content:encoded><![CDATA[<p>Text from the article.</p><img data-src="//images.example.org/pic.jpg" src="placeholder.gif" alt="Photo"><a href="/home">About</a>]]></content:encoded>
+<wp:post_id>3</wp:post_id><wp:post_type>post</wp:post_type><wp:status>publish</wp:status><wp:post_date_gmt>2020-05-04 10:11:12</wp:post_date_gmt><wp:comment_status>open</wp:comment_status>
+<category domain="category" nicename="story">Story</category><category domain="post_tag" nicename="tag">Tag</category>
+<wp:postmeta><wp:meta_key>_thumbnail_id</wp:meta_key><wp:meta_value>5</wp:meta_value></wp:postmeta>
+<wp:comment><wp:comment_id>4</wp:comment_id><wp:comment_parent>7</wp:comment_parent><wp:comment_author>Tom</wp:comment_author><wp:comment_approved>1</wp:comment_approved><wp:comment_content>Reply</wp:comment_content></wp:comment>
+<wp:comment><wp:comment_id>7</wp:comment_id><wp:comment_author>Ann</wp:comment_author><wp:comment_author_IP>NEVER_EXPORT</wp:comment_author_IP><wp:comment_author_email>private@example.org</wp:comment_author_email><wp:comment_approved>1</wp:comment_approved><wp:comment_content>First</wp:comment_content></wp:comment>
+<wp:comment><wp:comment_id>8</wp:comment_id><wp:comment_approved>0</wp:comment_approved><wp:comment_content>NEVER_EXPORT</wp:comment_content></wp:comment>
+</item>
+<item><wp:post_id>9</wp:post_id><wp:status>publish</wp:status><wp:post_password> </wp:post_password><wp:post_type>post</wp:post_type><title>NEVER_EXPORT</title></item>
+<item><wp:post_id>10</wp:post_id><wp:status>publish</wp:status><wp:post_date_gmt>2099-01-01 10:00:00</wp:post_date_gmt><wp:post_type>page</wp:post_type><title>NEVER_EXPORT</title></item>
+<item><wp:post_id>11</wp:post_id><wp:status>draft</wp:status><wp:post_type>post</wp:post_type><title>NEVER_EXPORT</title></item>
+<item><wp:post_id>12</wp:post_id><wp:status>private</wp:status><wp:post_type>page</wp:post_type><title>NEVER_EXPORT</title></item>
+<item><title>About</title><link>/home</link><wp:post_id>1</wp:post_id><wp:post_type>page</wp:post_type><wp:status>publish</wp:status>
+<content:encoded><![CDATA[<p>Page text</p>]]></content:encoded></item>
+<item><wp:post_id>5</wp:post_id><wp:status>inherit</wp:status><wp:post_type>attachment</wp:post_type><wp:attachment_url>https://images.example.org/cover.jpg</wp:attachment_url></item>
+</channel></rss>

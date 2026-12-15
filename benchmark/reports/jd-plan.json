@@ -1,0 +1,1086 @@
+{
+    "joomla5": {
+        "0": {
+            "original": {
+                "count": 12,
+                "postsMs": 1.03,
+                "tagsMs": 134.16,
+                "sha256": "3e6b627db954808dcca41cd68049a8f73130419905e4412074a8bbd7ca853636",
+                "plan": [
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "p",
+                        "type": "range",
+                        "possible_keys": "PRIMARY,idx_access,idx_state,idx_catid",
+                        "key": "idx_state",
+                        "key_len": "5",
+                        "ref": null,
+                        "rows": "48807",
+                        "Extra": "Using index condition; Using where"
+                    },
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "c",
+                        "type": "eq_ref",
+                        "possible_keys": "PRIMARY,cat_idx,idx_access",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": "lab_joomla5.p.catid",
+                        "rows": "1",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 2,
+                        "select_type": "DEPENDENT SUBQUERY",
+                        "table": "a",
+                        "type": "index_merge",
+                        "possible_keys": "cat_idx,idx_access,idx_left_right",
+                        "key": "cat_idx,idx_access",
+                        "key_len": "203,4",
+                        "ref": null,
+                        "rows": "5",
+                        "Extra": "Using sort_union(cat_idx,idx_access); Using where"
+                    }
+                ]
+            },
+            "ordered": {
+                "count": 12,
+                "postsMs": 1.04,
+                "tagsMs": 1.26,
+                "sha256": "3e6b627db954808dcca41cd68049a8f73130419905e4412074a8bbd7ca853636",
+                "plan": [
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "p",
+                        "type": "range",
+                        "possible_keys": "PRIMARY",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": null,
+                        "rows": "48807",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "c",
+                        "type": "eq_ref",
+                        "possible_keys": "PRIMARY,cat_idx,idx_access",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": "lab_joomla5.p.catid",
+                        "rows": "1",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 2,
+                        "select_type": "DEPENDENT SUBQUERY",
+                        "table": "a",
+                        "type": "index_merge",
+                        "possible_keys": "cat_idx,idx_access,idx_left_right",
+                        "key": "cat_idx,idx_access",
+                        "key_len": "203,4",
+                        "ref": null,
+                        "rows": "5",
+                        "Extra": "Using sort_union(cat_idx,idx_access); Using where"
+                    }
+                ]
+            }
+        },
+        "9996": {
+            "original": {
+                "count": 12,
+                "postsMs": 1.09,
+                "tagsMs": 143.97,
+                "sha256": "54f05f1e81941182b9fc1a764151521f57fa79939b6aa4578cd38fc02137e758",
+                "plan": [
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "p",
+                        "type": "range",
+                        "possible_keys": "PRIMARY,idx_access,idx_state,idx_catid",
+                        "key": "idx_state",
+                        "key_len": "5",
+                        "ref": null,
+                        "rows": "48807",
+                        "Extra": "Using index condition; Using where"
+                    },
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "c",
+                        "type": "eq_ref",
+                        "possible_keys": "PRIMARY,cat_idx,idx_access",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": "lab_joomla5.p.catid",
+                        "rows": "1",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 2,
+                        "select_type": "DEPENDENT SUBQUERY",
+                        "table": "a",
+                        "type": "index_merge",
+                        "possible_keys": "cat_idx,idx_access,idx_left_right",
+                        "key": "cat_idx,idx_access",
+                        "key_len": "203,4",
+                        "ref": null,
+                        "rows": "5",
+                        "Extra": "Using sort_union(cat_idx,idx_access); Using where"
+                    }
+                ]
+            },
+            "ordered": {
+                "count": 12,
+                "postsMs": 1.01,
+                "tagsMs": 0.63,
+                "sha256": "54f05f1e81941182b9fc1a764151521f57fa79939b6aa4578cd38fc02137e758",
+                "plan": [
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "p",
+                        "type": "range",
+                        "possible_keys": "PRIMARY",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": null,
+                        "rows": "48807",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "c",
+                        "type": "eq_ref",
+                        "possible_keys": "PRIMARY,cat_idx,idx_access",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": "lab_joomla5.p.catid",
+                        "rows": "1",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 2,
+                        "select_type": "DEPENDENT SUBQUERY",
+                        "table": "a",
+                        "type": "index_merge",
+                        "possible_keys": "cat_idx,idx_access,idx_left_right",
+                        "key": "cat_idx,idx_access",
+                        "key_len": "203,4",
+                        "ref": null,
+                        "rows": "5",
+                        "Extra": "Using sort_union(cat_idx,idx_access); Using where"
+                    }
+                ]
+            }
+        },
+        "12500": {
+            "original": {
+                "count": 12,
+                "postsMs": 1.15,
+                "tagsMs": 151.62,
+                "sha256": "cebcd420ca8de9c445e5a506fff63b3a5fed6614b6660f52c7507547700bc219",
+                "plan": [
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "p",
+                        "type": "range",
+                        "possible_keys": "PRIMARY,idx_access,idx_state,idx_catid",
+                        "key": "idx_state",
+                        "key_len": "5",
+                        "ref": null,
+                        "rows": "48807",
+                        "Extra": "Using index condition; Using where"
+                    },
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "c",
+                        "type": "eq_ref",
+                        "possible_keys": "PRIMARY,cat_idx,idx_access",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": "lab_joomla5.p.catid",
+                        "rows": "1",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 2,
+                        "select_type": "DEPENDENT SUBQUERY",
+                        "table": "a",
+                        "type": "index_merge",
+                        "possible_keys": "cat_idx,idx_access,idx_left_right",
+                        "key": "cat_idx,idx_access",
+                        "key_len": "203,4",
+                        "ref": null,
+                        "rows": "5",
+                        "Extra": "Using sort_union(cat_idx,idx_access); Using where"
+                    }
+                ]
+            },
+            "ordered": {
+                "count": 12,
+                "postsMs": 1.21,
+                "tagsMs": 0.68,
+                "sha256": "cebcd420ca8de9c445e5a506fff63b3a5fed6614b6660f52c7507547700bc219",
+                "plan": [
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "p",
+                        "type": "range",
+                        "possible_keys": "PRIMARY",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": null,
+                        "rows": "48807",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "c",
+                        "type": "eq_ref",
+                        "possible_keys": "PRIMARY,cat_idx,idx_access",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": "lab_joomla5.p.catid",
+                        "rows": "1",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 2,
+                        "select_type": "DEPENDENT SUBQUERY",
+                        "table": "a",
+                        "type": "index_merge",
+                        "possible_keys": "cat_idx,idx_access,idx_left_right",
+                        "key": "cat_idx,idx_access",
+                        "key_len": "203,4",
+                        "ref": null,
+                        "rows": "5",
+                        "Extra": "Using sort_union(cat_idx,idx_access); Using where"
+                    }
+                ]
+            }
+        },
+        "30000": {
+            "original": {
+                "count": 12,
+                "postsMs": 1.25,
+                "tagsMs": 160.44,
+                "sha256": "1b2e42a2a05313da59edfe6c03c751143f2d5b12ad8b84ac23e9502874f416c2",
+                "plan": [
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "p",
+                        "type": "range",
+                        "possible_keys": "PRIMARY,idx_access,idx_state,idx_catid",
+                        "key": "idx_state",
+                        "key_len": "5",
+                        "ref": null,
+                        "rows": "40110",
+                        "Extra": "Using index condition; Using where"
+                    },
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "c",
+                        "type": "eq_ref",
+                        "possible_keys": "PRIMARY,cat_idx,idx_access",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": "lab_joomla5.p.catid",
+                        "rows": "1",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 2,
+                        "select_type": "DEPENDENT SUBQUERY",
+                        "table": "a",
+                        "type": "index_merge",
+                        "possible_keys": "cat_idx,idx_access,idx_left_right",
+                        "key": "cat_idx,idx_access",
+                        "key_len": "203,4",
+                        "ref": null,
+                        "rows": "5",
+                        "Extra": "Using sort_union(cat_idx,idx_access); Using where"
+                    }
+                ]
+            },
+            "ordered": {
+                "count": 12,
+                "postsMs": 1.54,
+                "tagsMs": 0.72,
+                "sha256": "1b2e42a2a05313da59edfe6c03c751143f2d5b12ad8b84ac23e9502874f416c2",
+                "plan": [
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "p",
+                        "type": "range",
+                        "possible_keys": "PRIMARY",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": null,
+                        "rows": "42568",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "c",
+                        "type": "eq_ref",
+                        "possible_keys": "PRIMARY,cat_idx,idx_access",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": "lab_joomla5.p.catid",
+                        "rows": "1",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 2,
+                        "select_type": "DEPENDENT SUBQUERY",
+                        "table": "a",
+                        "type": "index_merge",
+                        "possible_keys": "cat_idx,idx_access,idx_left_right",
+                        "key": "cat_idx,idx_access",
+                        "key_len": "203,4",
+                        "ref": null,
+                        "rows": "5",
+                        "Extra": "Using sort_union(cat_idx,idx_access); Using where"
+                    }
+                ]
+            }
+        },
+        "49992": {
+            "original": {
+                "count": 8,
+                "postsMs": 0.97,
+                "tagsMs": 100.48,
+                "sha256": "666f18b359e2f09f4f7f9322b1d1b660fbc58e7115083cd03ea565cb4c767194",
+                "plan": [
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "p",
+                        "type": "range|filter",
+                        "possible_keys": "PRIMARY,idx_access,idx_state,idx_catid",
+                        "key": "idx_state|idx_access",
+                        "key_len": "5|8",
+                        "ref": null,
+                        "rows": "10 (0%)",
+                        "Extra": "Using index condition; Using where; Using rowid filter"
+                    },
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "c",
+                        "type": "eq_ref",
+                        "possible_keys": "PRIMARY,cat_idx,idx_access",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": "lab_joomla5.p.catid",
+                        "rows": "1",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 2,
+                        "select_type": "DEPENDENT SUBQUERY",
+                        "table": "a",
+                        "type": "index_merge",
+                        "possible_keys": "cat_idx,idx_access,idx_left_right",
+                        "key": "cat_idx,idx_access",
+                        "key_len": "203,4",
+                        "ref": null,
+                        "rows": "5",
+                        "Extra": "Using sort_union(cat_idx,idx_access); Using where"
+                    }
+                ]
+            },
+            "ordered": {
+                "count": 8,
+                "postsMs": 1.06,
+                "tagsMs": 0.63,
+                "sha256": "666f18b359e2f09f4f7f9322b1d1b660fbc58e7115083cd03ea565cb4c767194",
+                "plan": [
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "p",
+                        "type": "range",
+                        "possible_keys": "PRIMARY",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": null,
+                        "rows": "11",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "c",
+                        "type": "eq_ref",
+                        "possible_keys": "PRIMARY,cat_idx,idx_access",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": "lab_joomla5.p.catid",
+                        "rows": "1",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 2,
+                        "select_type": "DEPENDENT SUBQUERY",
+                        "table": "a",
+                        "type": "index_merge",
+                        "possible_keys": "cat_idx,idx_access,idx_left_right",
+                        "key": "cat_idx,idx_access",
+                        "key_len": "203,4",
+                        "ref": null,
+                        "rows": "5",
+                        "Extra": "Using sort_union(cat_idx,idx_access); Using where"
+                    }
+                ]
+            }
+        },
+        "50000": {
+            "original": {
+                "count": 0,
+                "postsMs": 0.63,
+                "tagsMs": 0,
+                "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+                "plan": [
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "p",
+                        "type": "range",
+                        "possible_keys": "PRIMARY,idx_access,idx_state,idx_catid",
+                        "key": "idx_state",
+                        "key_len": "5",
+                        "ref": null,
+                        "rows": "2",
+                        "Extra": "Using index condition; Using where"
+                    },
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "c",
+                        "type": "eq_ref",
+                        "possible_keys": "PRIMARY,cat_idx,idx_access",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": "lab_joomla5.p.catid",
+                        "rows": "1",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 2,
+                        "select_type": "DEPENDENT SUBQUERY",
+                        "table": "a",
+                        "type": "index_merge",
+                        "possible_keys": "cat_idx,idx_access,idx_left_right",
+                        "key": "cat_idx,idx_access",
+                        "key_len": "203,4",
+                        "ref": null,
+                        "rows": "5",
+                        "Extra": "Using sort_union(cat_idx,idx_access); Using where"
+                    }
+                ]
+            },
+            "ordered": {
+                "count": 0,
+                "postsMs": 0.64,
+                "tagsMs": 0,
+                "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+                "plan": [
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "p",
+                        "type": "range",
+                        "possible_keys": "PRIMARY",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": null,
+                        "rows": "3",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "c",
+                        "type": "eq_ref",
+                        "possible_keys": "PRIMARY,cat_idx,idx_access",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": "lab_joomla5.p.catid",
+                        "rows": "1",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 2,
+                        "select_type": "DEPENDENT SUBQUERY",
+                        "table": "a",
+                        "type": "index_merge",
+                        "possible_keys": "cat_idx,idx_access,idx_left_right",
+                        "key": "cat_idx,idx_access",
+                        "key_len": "203,4",
+                        "ref": null,
+                        "rows": "5",
+                        "Extra": "Using sort_union(cat_idx,idx_access); Using where"
+                    }
+                ]
+            }
+        }
+    },
+    "joomla6": {
+        "0": {
+            "original": {
+                "count": 12,
+                "postsMs": 284.25,
+                "tagsMs": 154.36,
+                "sha256": "181a73aa0803f8f4aa9c8223b7f32c7268b9b05322a645ecfd413b8a56399991",
+                "plan": [
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "c",
+                        "type": "range",
+                        "possible_keys": "PRIMARY,cat_idx,idx_access",
+                        "key": "idx_access",
+                        "key_len": "4",
+                        "ref": null,
+                        "rows": "506",
+                        "Extra": "Using index condition; Using where; Using temporary; Using filesort"
+                    },
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "p",
+                        "type": "ref",
+                        "possible_keys": "PRIMARY,idx_access,idx_state,idx_catid",
+                        "key": "idx_catid",
+                        "key_len": "4",
+                        "ref": "lab_joomla6.c.id",
+                        "rows": "6",
+                        "Extra": "Using index condition; Using where"
+                    },
+                    {
+                        "id": 2,
+                        "select_type": "DEPENDENT SUBQUERY",
+                        "table": "a",
+                        "type": "index_merge",
+                        "possible_keys": "cat_idx,idx_access,idx_left_right",
+                        "key": "cat_idx,idx_access",
+                        "key_len": "203,4",
+                        "ref": null,
+                        "rows": "5",
+                        "Extra": "Using sort_union(cat_idx,idx_access); Using where"
+                    }
+                ]
+            },
+            "ordered": {
+                "count": 12,
+                "postsMs": 1.35,
+                "tagsMs": 25.26,
+                "sha256": "181a73aa0803f8f4aa9c8223b7f32c7268b9b05322a645ecfd413b8a56399991",
+                "plan": [
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "p",
+                        "type": "range",
+                        "possible_keys": "PRIMARY",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": null,
+                        "rows": "48859",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "c",
+                        "type": "eq_ref",
+                        "possible_keys": "PRIMARY,cat_idx,idx_access",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": "lab_joomla6.p.catid",
+                        "rows": "1",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 2,
+                        "select_type": "DEPENDENT SUBQUERY",
+                        "table": "a",
+                        "type": "index_merge",
+                        "possible_keys": "cat_idx,idx_access,idx_left_right",
+                        "key": "cat_idx,idx_access",
+                        "key_len": "203,4",
+                        "ref": null,
+                        "rows": "5",
+                        "Extra": "Using sort_union(cat_idx,idx_access); Using where"
+                    }
+                ]
+            }
+        },
+        "9996": {
+            "original": {
+                "count": 12,
+                "postsMs": 209.45,
+                "tagsMs": 130.65,
+                "sha256": "6ee95d6692f967646e47fd686824e545b1ba5176a2b81640ef917b8f516e8f18",
+                "plan": [
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "c",
+                        "type": "range",
+                        "possible_keys": "PRIMARY,cat_idx,idx_access",
+                        "key": "idx_access",
+                        "key_len": "4",
+                        "ref": null,
+                        "rows": "506",
+                        "Extra": "Using index condition; Using where; Using temporary; Using filesort"
+                    },
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "p",
+                        "type": "ref",
+                        "possible_keys": "PRIMARY,idx_access,idx_state,idx_catid",
+                        "key": "idx_catid",
+                        "key_len": "4",
+                        "ref": "lab_joomla6.c.id",
+                        "rows": "6",
+                        "Extra": "Using index condition; Using where"
+                    },
+                    {
+                        "id": 2,
+                        "select_type": "DEPENDENT SUBQUERY",
+                        "table": "a",
+                        "type": "index_merge",
+                        "possible_keys": "cat_idx,idx_access,idx_left_right",
+                        "key": "cat_idx,idx_access",
+                        "key_len": "203,4",
+                        "ref": null,
+                        "rows": "5",
+                        "Extra": "Using sort_union(cat_idx,idx_access); Using where"
+                    }
+                ]
+            },
+            "ordered": {
+                "count": 12,
+                "postsMs": 1.11,
+                "tagsMs": 0.67,
+                "sha256": "6ee95d6692f967646e47fd686824e545b1ba5176a2b81640ef917b8f516e8f18",
+                "plan": [
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "p",
+                        "type": "range",
+                        "possible_keys": "PRIMARY",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": null,
+                        "rows": "48859",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "c",
+                        "type": "eq_ref",
+                        "possible_keys": "PRIMARY,cat_idx,idx_access",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": "lab_joomla6.p.catid",
+                        "rows": "1",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 2,
+                        "select_type": "DEPENDENT SUBQUERY",
+                        "table": "a",
+                        "type": "index_merge",
+                        "possible_keys": "cat_idx,idx_access,idx_left_right",
+                        "key": "cat_idx,idx_access",
+                        "key_len": "203,4",
+                        "ref": null,
+                        "rows": "5",
+                        "Extra": "Using sort_union(cat_idx,idx_access); Using where"
+                    }
+                ]
+            }
+        },
+        "12500": {
+            "original": {
+                "count": 12,
+                "postsMs": 167.24,
+                "tagsMs": 108.54,
+                "sha256": "0a68ee8e091b6ff2ae54d05fce099596d78085548cef3cd40497740b1cb03e52",
+                "plan": [
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "c",
+                        "type": "range",
+                        "possible_keys": "PRIMARY,cat_idx,idx_access",
+                        "key": "idx_access",
+                        "key_len": "4",
+                        "ref": null,
+                        "rows": "506",
+                        "Extra": "Using index condition; Using where; Using temporary; Using filesort"
+                    },
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "p",
+                        "type": "ref",
+                        "possible_keys": "PRIMARY,idx_access,idx_state,idx_catid",
+                        "key": "idx_catid",
+                        "key_len": "4",
+                        "ref": "lab_joomla6.c.id",
+                        "rows": "6",
+                        "Extra": "Using index condition; Using where"
+                    },
+                    {
+                        "id": 2,
+                        "select_type": "DEPENDENT SUBQUERY",
+                        "table": "a",
+                        "type": "index_merge",
+                        "possible_keys": "cat_idx,idx_access,idx_left_right",
+                        "key": "cat_idx,idx_access",
+                        "key_len": "203,4",
+                        "ref": null,
+                        "rows": "5",
+                        "Extra": "Using sort_union(cat_idx,idx_access); Using where"
+                    }
+                ]
+            },
+            "ordered": {
+                "count": 12,
+                "postsMs": 0.81,
+                "tagsMs": 0.47,
+                "sha256": "0a68ee8e091b6ff2ae54d05fce099596d78085548cef3cd40497740b1cb03e52",
+                "plan": [
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "p",
+                        "type": "range",
+                        "possible_keys": "PRIMARY",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": null,
+                        "rows": "48859",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "c",
+                        "type": "eq_ref",
+                        "possible_keys": "PRIMARY,cat_idx,idx_access",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": "lab_joomla6.p.catid",
+                        "rows": "1",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 2,
+                        "select_type": "DEPENDENT SUBQUERY",
+                        "table": "a",
+                        "type": "index_merge",
+                        "possible_keys": "cat_idx,idx_access,idx_left_right",
+                        "key": "cat_idx,idx_access",
+                        "key_len": "203,4",
+                        "ref": null,
+                        "rows": "5",
+                        "Extra": "Using sort_union(cat_idx,idx_access); Using where"
+                    }
+                ]
+            }
+        },
+        "30000": {
+            "original": {
+                "count": 12,
+                "postsMs": 99.27,
+                "tagsMs": 132.22,
+                "sha256": "b98ed1ce512376b5ccbb5d1a8e3da03bd109a3f7a38429473db49bc56483fa67",
+                "plan": [
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "c",
+                        "type": "range",
+                        "possible_keys": "PRIMARY,cat_idx,idx_access",
+                        "key": "idx_access",
+                        "key_len": "4",
+                        "ref": null,
+                        "rows": "506",
+                        "Extra": "Using index condition; Using where; Using temporary; Using filesort"
+                    },
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "p",
+                        "type": "ref",
+                        "possible_keys": "PRIMARY,idx_access,idx_state,idx_catid",
+                        "key": "idx_catid",
+                        "key_len": "4",
+                        "ref": "lab_joomla6.c.id",
+                        "rows": "6",
+                        "Extra": "Using index condition; Using where"
+                    },
+                    {
+                        "id": 2,
+                        "select_type": "DEPENDENT SUBQUERY",
+                        "table": "a",
+                        "type": "index_merge",
+                        "possible_keys": "cat_idx,idx_access,idx_left_right",
+                        "key": "cat_idx,idx_access",
+                        "key_len": "203,4",
+                        "ref": null,
+                        "rows": "5",
+                        "Extra": "Using sort_union(cat_idx,idx_access); Using where"
+                    }
+                ]
+            },
+            "ordered": {
+                "count": 12,
+                "postsMs": 1.24,
+                "tagsMs": 0.73,
+                "sha256": "b98ed1ce512376b5ccbb5d1a8e3da03bd109a3f7a38429473db49bc56483fa67",
+                "plan": [
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "p",
+                        "type": "range",
+                        "possible_keys": "PRIMARY",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": null,
+                        "rows": "42568",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "c",
+                        "type": "eq_ref",
+                        "possible_keys": "PRIMARY,cat_idx,idx_access",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": "lab_joomla6.p.catid",
+                        "rows": "1",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 2,
+                        "select_type": "DEPENDENT SUBQUERY",
+                        "table": "a",
+                        "type": "index_merge",
+                        "possible_keys": "cat_idx,idx_access,idx_left_right",
+                        "key": "cat_idx,idx_access",
+                        "key_len": "203,4",
+                        "ref": null,
+                        "rows": "5",
+                        "Extra": "Using sort_union(cat_idx,idx_access); Using where"
+                    }
+                ]
+            }
+        },
+        "49992": {
+            "original": {
+                "count": 8,
+                "postsMs": 0.99,
+                "tagsMs": 88.62,
+                "sha256": "15e0971eef5bc3208275b6addf61425543ad84065e42af3eff6bc1890cb596c4",
+                "plan": [
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "p",
+                        "type": "range|filter",
+                        "possible_keys": "PRIMARY,idx_access,idx_state,idx_catid",
+                        "key": "idx_state|idx_access",
+                        "key_len": "5|8",
+                        "ref": null,
+                        "rows": "10 (0%)",
+                        "Extra": "Using index condition; Using where; Using rowid filter"
+                    },
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "c",
+                        "type": "eq_ref",
+                        "possible_keys": "PRIMARY,cat_idx,idx_access",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": "lab_joomla6.p.catid",
+                        "rows": "1",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 2,
+                        "select_type": "DEPENDENT SUBQUERY",
+                        "table": "a",
+                        "type": "index_merge",
+                        "possible_keys": "cat_idx,idx_access,idx_left_right",
+                        "key": "cat_idx,idx_access",
+                        "key_len": "203,4",
+                        "ref": null,
+                        "rows": "5",
+                        "Extra": "Using sort_union(cat_idx,idx_access); Using where"
+                    }
+                ]
+            },
+            "ordered": {
+                "count": 8,
+                "postsMs": 0.93,
+                "tagsMs": 0.7,
+                "sha256": "15e0971eef5bc3208275b6addf61425543ad84065e42af3eff6bc1890cb596c4",
+                "plan": [
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "p",
+                        "type": "range",
+                        "possible_keys": "PRIMARY",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": null,
+                        "rows": "11",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "c",
+                        "type": "eq_ref",
+                        "possible_keys": "PRIMARY,cat_idx,idx_access",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": "lab_joomla6.p.catid",
+                        "rows": "1",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 2,
+                        "select_type": "DEPENDENT SUBQUERY",
+                        "table": "a",
+                        "type": "index_merge",
+                        "possible_keys": "cat_idx,idx_access,idx_left_right",
+                        "key": "cat_idx,idx_access",
+                        "key_len": "203,4",
+                        "ref": null,
+                        "rows": "5",
+                        "Extra": "Using sort_union(cat_idx,idx_access); Using where"
+                    }
+                ]
+            }
+        },
+        "50000": {
+            "original": {
+                "count": 0,
+                "postsMs": 0.63,
+                "tagsMs": 0,
+                "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+                "plan": [
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "p",
+                        "type": "range",
+                        "possible_keys": "PRIMARY,idx_access,idx_state,idx_catid",
+                        "key": "idx_state",
+                        "key_len": "5",
+                        "ref": null,
+                        "rows": "2",
+                        "Extra": "Using index condition; Using where"
+                    },
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "c",
+                        "type": "eq_ref",
+                        "possible_keys": "PRIMARY,cat_idx,idx_access",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": "lab_joomla6.p.catid",
+                        "rows": "1",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 2,
+                        "select_type": "DEPENDENT SUBQUERY",
+                        "table": "a",
+                        "type": "index_merge",
+                        "possible_keys": "cat_idx,idx_access,idx_left_right",
+                        "key": "cat_idx,idx_access",
+                        "key_len": "203,4",
+                        "ref": null,
+                        "rows": "5",
+                        "Extra": "Using sort_union(cat_idx,idx_access); Using where"
+                    }
+                ]
+            },
+            "ordered": {
+                "count": 0,
+                "postsMs": 0.47,
+                "tagsMs": 0,
+                "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+                "plan": [
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "p",
+                        "type": "range",
+                        "possible_keys": "PRIMARY",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": null,
+                        "rows": "3",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 1,
+                        "select_type": "PRIMARY",
+                        "table": "c",
+                        "type": "eq_ref",
+                        "possible_keys": "PRIMARY,cat_idx,idx_access",
+                        "key": "PRIMARY",
+                        "key_len": "4",
+                        "ref": "lab_joomla6.p.catid",
+                        "rows": "1",
+                        "Extra": "Using where"
+                    },
+                    {
+                        "id": 2,
+                        "select_type": "DEPENDENT SUBQUERY",
+                        "table": "a",
+                        "type": "index_merge",
+                        "possible_keys": "cat_idx,idx_access,idx_left_right",
+                        "key": "cat_idx,idx_access",
+                        "key_len": "203,4",
+                        "ref": null,
+                        "rows": "5",
+                        "Extra": "Using sort_union(cat_idx,idx_access); Using where"
+                    }
+                ]
+            }
+        }
+    }
+}

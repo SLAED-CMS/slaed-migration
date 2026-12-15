@@ -1,0 +1,41 @@
+{
+    "site": "joomla6",
+    "mode": "repeat",
+    "build": "cc5dcd348b964050db92bc4a5e6f7bc115dec6f90f9dcbd60cf052a3cc3a64fe",
+    "transport": "Authenticated HTTP using session from Playwright",
+    "memoryLimitMiB": 128,
+    "requestLimitSeconds": 30,
+    "bytes": 5471299779,
+    "sha256": "d47d8f50f64d3bbc259738ecf6b591e286bf10748ad16443293056413a256260",
+    "count": 67502,
+    "seconds": 656.377,
+    "requests": 4359,
+    "p95ms": 426,
+    "maxMs": 4271,
+    "peakBytes": 4194304,
+    "maxPhpMs": 4246,
+    "manifest": {
+        "id": 1,
+        "format": "SLAED-MIGRATION-1",
+        "source": "joomla",
+        "version": "6.2.2",
+        "php": "8.4.27",
+        "excluded": 3,
+        "created": "2026-12-15T12:53:30+00:00"
+    },
+    "counts": {
+        "start": 1,
+        "user": 5000,
+        "cat": 501,
+        "tag": 2000,
+        "post": 50000,
+        "photo": 10000
+    },
+    "mediaBytes": 5441355365,
+    "pending": 0,
+    "replies": 0,
+    "uniquePhotos": 10000,
+    "bodySha256": "14d3d6b92427e9355ec8316a71aac8904e356c496597b0aa01af342b4e93a060",
+    "replayMatched": true,
+    "verified": true
+}

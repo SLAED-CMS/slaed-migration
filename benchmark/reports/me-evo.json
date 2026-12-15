@@ -1,0 +1,59 @@
+{
+    "cms": "evo",
+    "archive": "evolution-3.5.12",
+    "installerVersion": "3.5.11",
+    "php": "8.4.27",
+    "database": "11.7.2-MariaDB",
+    "scriptSha256": "14517530c4204f98e59cde1e7a68d708ac4473e6f65a49108ada4ac2884db300",
+    "server": {
+        "memory_limit": "128M",
+        "max_execution_time": 30,
+        "peakBytes": 6291456,
+        "responses": {
+            "403": 2,
+            "200": 5233
+        }
+    },
+    "seconds": 277.907,
+    "exportRequests": 5231,
+    "repeatedRequest": 151,
+    "p50ms": 45.674,
+    "p95ms": 92.857,
+    "maxMs": 361.082,
+    "manifest": {
+        "id": 1,
+        "format": "SLAED-MIGRATION-1",
+        "source": "evo",
+        "version": "",
+        "home": "http://127.0.0.1:18915",
+        "php": "8.4.27",
+        "excluded": 6,
+        "created": "2026-12-15T12:38:19+00:00"
+    },
+    "site": "evo",
+    "mode": "full",
+    "transport": "Authenticated HTTP with hosting marker and CSRF token",
+    "build": "14517530c4204f98e59cde1e7a68d708ac4473e6f65a49108ada4ac2884db300",
+    "memoryLimitMiB": 128,
+    "requestLimitSeconds": 30,
+    "peakBytes": 6291456,
+    "requests": 5231,
+    "bytes": 5501936298,
+    "sha256": "7db8d829b66d9c3d7f3a9d7b3b9b6da7a8ac7d999ca81b070416e89fe4e61083",
+    "verified": true,
+    "uniquePhotos": 10000,
+    "count": 66001,
+    "counts": {
+        "start": 1,
+        "user": 5000,
+        "page": 51000,
+        "photo": 10000
+    },
+    "rootPages": 1000,
+    "children": 50000,
+    "cmsLinks": 500,
+    "mediaBytes": 5441355365,
+    "packageBytes": 5501936298,
+    "chainSha256": "fe26efffbc36dc755515174e18bb954fff8feb24c088277288ed99e92f738424",
+    "verifiedSeconds": 71.153
+}
