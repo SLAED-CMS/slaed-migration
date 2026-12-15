@@ -1,13 +1,13 @@
 # Moving a website to SLAED CMS 8
 
-[Download the migration tool](https://github.com/SLAED-CMS/slaed-migration/releases/download/v2.0.0-beta.4/slaed-migration.zip) · [Quick start](README.md#quick-start) · [Security](SECURITY.md)
+[Download the migration tool](https://github.com/SLAED-CMS/slaed-migration/releases/download/v2.0.0/slaed-migration.zip) · [Quick start](README.md#quick-start) · [Security](SECURITY.md)
 
 Open **readme.html** from the ZIP for the step-by-step guide in six languages. Use this page to choose an export method and see what it includes.
 
 ## Before you start
 
 - Make a full backup of the database and site files. Test the restore and import on a staging site. Check free space on both hosts and on your computer.
-- On the destination, enable the `news` and `content` types. Check the [system requirements](README.md#system-requirements) and allow the database user to create a temporary table. Test outgoing mail so new users can reset their passwords.
+- On the destination, enable the `news` and `content` types. Check the [system requirements](README.md#system-requirements) and check that the database account can read, insert and update records, use named locks and run `CREATE TABLE` and `DROP TABLE` for `<prefix>_wpmove`. This InnoDB working table persists between browser requests until cleanup. The `CREATE TEMPORARY TABLES` privilege alone is insufficient. Test outgoing mail so new users can reset their passwords.
 - Collect the full export before importing. Each destination database accepts **one completed import per source site URL**. Both WordPress methods use the same check.
 - Review your content as a guest. Check custom access rules, private text embedded in public articles, unusual fields and external storage. The wizard simplifies formatting. Themes, menus, orders, passwords, administrator rights, custom extensions and complete sets of translations are outside its scope.
 
@@ -67,15 +67,15 @@ Drafts, private, scheduled and password-protected items, pending comments, inter
 
 Use a UTF-8 file up to 16 MiB with up to 50,000 rows. CSV limits are 256 columns and 1.5 million cells. Enter the original URL and check column mappings and visibility. If there is no visibility field, preselect only public content.
 
-The import keeps publications, categories and author names where available. Rows need a title and body. Invalid or future dates cause a skip. A missing date defaults to the import time. Remote files, contacts and stores are excluded.
+The import keeps publications, categories and author names where available. Rows need a title and body. Invalid calendar dates and future timestamps cause a skip. A missing date defaults to the import time. Dates before 1970 are supported. Prefer `YYYY-MM-DD` or ISO 8601 with an explicit time zone. The wizard also reads `DD.MM.YYYY`, US-style `MM/DD/YYYY`, common RSS dates and 10- or 13-digit Unix timestamps. Dates without a time zone use UTC. Remote files, contacts and stores are excluded.
 
 ## Import and verify
 
 1. Sign in as the main administrator of SLAED CMS 8. Place `migrate.php` in `public` and open it over HTTPS. Select the export. Uploads run in chunks.
 2. Check both site addresses and the validated counts before confirming your backup. Start the import. Keep the same tool version throughout.
 3. You can resume an interrupted upload or import. Use the same files, names, source URL and settings.
-4. Check sample articles, links, images, comments and user access. Existing accounts keep their ownership. New users must reset their passwords before signing in.
+4. Check sample articles, links, images, comments and user access. If an unsupported embed was the only content and there is no usable cover, the item stays in drafts. Review the warnings, restore any missing content and check pending comments before publishing. The imported total includes drafts. The URL map excludes them. Existing accounts keep their ownership. New users must reset their passwords before signing in.
 5. Save the reports. The URL map can miss custom routes. Configure redirects separately on your server.
 6. Clear temporary data in the wizard. Remove the script and any verification file from both hosts. Store the package and reports securely.
 
-[Verified versions and results](benchmark/reports/RESULTS.md) · [Back to the project](README.md)
+[Release checks](benchmark/reports/2.0.0.md) · [Earlier platform benchmarks](benchmark/reports/RESULTS.md) · [Back to the project](README.md)

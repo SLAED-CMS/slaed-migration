@@ -1,4 +1,4 @@
-# Migration results
+# Migration results for 2.0.0-beta.4
 
 | Source and export report | Posts | Pages | Profiles | Comments | JPEGs | Import (min) | Peak PHP (MiB) | P95 (ms) | Max (ms) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|

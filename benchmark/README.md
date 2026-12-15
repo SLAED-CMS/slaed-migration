@@ -1,6 +1,6 @@
 # Load testing SLAED Migration Tool
 
-[17 scenarios](reports/RESULTS.md) · [Counts and SHA-256](reports/summary.json) · [Media set](reports/media.json) · [Findings and timing](reports/NOTES.md)
+[Stable release checks](reports/2.0.0.md) · [17 beta.4 scenarios](reports/RESULTS.md) · [Counts and SHA-256](reports/summary.json) · [Media set](reports/media.json) · [Findings and timing](reports/NOTES.md)
 
 Site owners only need the [two-file ZIP](https://github.com/SLAED-CMS/slaed-migration/releases). This directory is for developers. Keep it off public servers. The local `runtime` directory can contain administrator sessions, licensed distributions and database configuration.
 
@@ -53,6 +53,27 @@ node benchmark/validators/summary.cjs
 
 5. Follow `benchmark/runtime/target-<name>/run.log`. If the client stops, verify that its server has exited before repeating the command with the same port, package and case name. The runner reuses the saved script and database progress. Elapsed time includes the interruption recorded in the log. Start with a fresh site for clean timings.
 6. Stop the processes before cleanup. For example, `node benchmark/scenarios/dispose.cjs wix tildab` checks the reports, files and publication counts before deleting the test databases, packages and images. To retain the files, use `php benchmark/scenarios/site.php wix drop`. This checks the random database name, rejects the configured database and verifies the test administrator. Follow the source guides to remove temporary databases and accounts. Only remove the dedicated `benchmark/runtime` directory after all processes exit.
+
+## Additional release checks
+
+The [publication test](scenarios/publication.cjs) uses a fresh empty local target per browser. It opens all six guides, tests four viewport widths, prints to A4 in Chromium and Edge, and imports CSV and XML fixtures into the same database. It checks draft visibility, pending comments, report downloads and cleanup. The engine can be `chromium`, `firefox`, `webkit` or `msedge`. Install the corresponding Playwright browser or use an installed Edge.
+
+From the repository root with `SLAED_ROOT` set and the tool built, run this example on an unused loopback port. The optional third argument to the Node command supplies the port of a local HTTPS proxy for the same isolated test site. Never point it at another service.
+
+```powershell
+. ./benchmark/scenarios/server.ps1
+Start-BenchmarkTarget pubcheck 18986
+$server = Get-Process -Id (Get-Content benchmark/runtime/target-pubcheck/php.pid)
+try {
+    node benchmark/scenarios/publication.cjs pubcheck chromium
+    if ($LASTEXITCODE) { throw 'Publication check failed' }
+} finally {
+    if (!$server.HasExited) { $server.Kill(); $server.WaitForExit() }
+    php benchmark/scenarios/site.php pubcheck drop
+}
+```
+
+For a destination-only media test, prepare and verify the shared media set as above. Run `php benchmark/generators/covers.php` followed by `pwsh -File benchmark/scenarios/run.ps1 -Cases covers -Port 18982 -Scenario faults`. The generator creates 5,000 image-only posts and 5,000 cover-only posts in the WordPress package format. The validator checks SHA-256, attachment references, publication and the public URL map. After a successful run use `node benchmark/scenarios/dispose.cjs covers` to release this target.
 
 ## Acceptance checks
 

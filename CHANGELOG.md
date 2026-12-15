@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.0.0 — 2026-12-15
+
+First stable release of the browser migration tool for SLAED CMS 8.
+
+- Keep posts and pages without usable content or a cover in drafts. Hold their comments for review and omit draft URLs from the redirect CSV.
+- Show a draft count and warnings in the wizard and TXT report in all six languages.
+- Preserve historical dates before 1970 and reject impossible calendar dates in CSV, RSS and WXR imports.
+- Document the database permissions required to create and drop the working table.
+- Add browser regression checks for publication, comments, reports and offline instructions.
+
+See the [release checks](benchmark/reports/2.0.0.md) and [migration guide](INSTALL.md).
+
 ## 2.0.0-beta.4 — 2026-12-15
 
 - Improved large-site queries in the Joomla, Drupal, DLE, 1C-Bitrix, TYPO3 and InstantCMS adapters.
